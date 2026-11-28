@@ -22,7 +22,7 @@ description: 通过本接口提交微信支付APP支付订单
 | notify_url {data-required data-indent=1} | string | 通知地址
 | out_trade_no {data-required data-indent=1} | string | 商户订单号
 | goods_tag {data-indent=1} | string | 商品标记
-| trade_type {data-required data-indent=1} | string | 交易类型
+| trade_type {data-required data-indent=1} | string | 交易类型<br/>`APP` 枚举值
 | limit_pay {data-indent=1} | string | 指定支付方式
 | time_start {data-indent=1} | string | 交易起始时间
 | time_expire {data-indent=1} | string | 交易结束时间
@@ -51,6 +51,7 @@ description: 通过本接口提交微信支付APP支付订单
 | wxpay_goods_id {data-indent=3} | string | 微信侧商品编码
 | goods_name {data-indent=3} | string | 商品名称
 | quantity {data-required data-indent=3} | integer | 商品数量
+| category {data-indent=3} | string | 商品种类
 | price {data-required data-indent=3} | integer | 商品单价
 
 {.im-table #request}
@@ -66,7 +67,7 @@ $instance->v3->global->transactions->app->postAsync([
     'sub_mchid'              => '1900000109',
     'sp_mchid'               => '1900000100',
     'sp_appid'               => 'wx8888888888888888',
-    'sub_appid'              => '',
+    'sub_appid'              => 'wx8888888888888888',
     'description'            => 'image形象店-深圳腾大- QQ公仔',
     'attach'                 => '自定义数据',
     'notify_url'             => 'https://www.weixin.qq.com/wxpay/pay.php',
@@ -105,6 +106,7 @@ $instance->v3->global->transactions->app->postAsync([
         'wxpay_goods_id' => '1001',
         'goods_name'     => 'iPhone6s 16G',
         'quantity'       => 1,
+        'category'       => 'FOOD_BEVERAGE',
         'price'          => 528800,
       ],],
     ],],
@@ -125,7 +127,7 @@ $instance->chain('v3/global/transactions/app')->postAsync([
     'sub_mchid'              => '1900000109',
     'sp_mchid'               => '1900000100',
     'sp_appid'               => 'wx8888888888888888',
-    'sub_appid'              => '',
+    'sub_appid'              => 'wx8888888888888888',
     'description'            => 'image形象店-深圳腾大- QQ公仔',
     'attach'                 => '自定义数据',
     'notify_url'             => 'https://www.weixin.qq.com/wxpay/pay.php',
@@ -164,6 +166,7 @@ $instance->chain('v3/global/transactions/app')->postAsync([
         'wxpay_goods_id' => '1001',
         'goods_name'     => 'iPhone6s 16G',
         'quantity'       => 1,
+        'category'       => 'FOOD_BEVERAGE',
         'price'          => 528800,
       ],],
     ],],
@@ -184,7 +187,7 @@ $instance['v3/global/transactions/app']->postAsync([
     'sub_mchid'              => '1900000109',
     'sp_mchid'               => '1900000100',
     'sp_appid'               => 'wx8888888888888888',
-    'sub_appid'              => '',
+    'sub_appid'              => 'wx8888888888888888',
     'description'            => 'image形象店-深圳腾大- QQ公仔',
     'attach'                 => '自定义数据',
     'notify_url'             => 'https://www.weixin.qq.com/wxpay/pay.php',
@@ -223,6 +226,7 @@ $instance['v3/global/transactions/app']->postAsync([
         'wxpay_goods_id' => '1001',
         'goods_name'     => 'iPhone6s 16G',
         'quantity'       => 1,
+        'category'       => 'FOOD_BEVERAGE',
         'price'          => 528800,
       ],],
     ],],
@@ -243,7 +247,7 @@ $response = $instance->v3->global->transactions->app->post([
     'sub_mchid'              => '1900000109',
     'sp_mchid'               => '1900000100',
     'sp_appid'               => 'wx8888888888888888',
-    'sub_appid'              => '',
+    'sub_appid'              => 'wx8888888888888888',
     'description'            => 'image形象店-深圳腾大- QQ公仔',
     'attach'                 => '自定义数据',
     'notify_url'             => 'https://www.weixin.qq.com/wxpay/pay.php',
@@ -282,6 +286,7 @@ $response = $instance->v3->global->transactions->app->post([
         'wxpay_goods_id' => '1001',
         'goods_name'     => 'iPhone6s 16G',
         'quantity'       => 1,
+        'category'       => 'FOOD_BEVERAGE',
         'price'          => 528800,
       ],],
     ],],
@@ -299,7 +304,7 @@ $response = $instance->chain('v3/global/transactions/app')->post([
     'sub_mchid'              => '1900000109',
     'sp_mchid'               => '1900000100',
     'sp_appid'               => 'wx8888888888888888',
-    'sub_appid'              => '',
+    'sub_appid'              => 'wx8888888888888888',
     'description'            => 'image形象店-深圳腾大- QQ公仔',
     'attach'                 => '自定义数据',
     'notify_url'             => 'https://www.weixin.qq.com/wxpay/pay.php',
@@ -338,6 +343,7 @@ $response = $instance->chain('v3/global/transactions/app')->post([
         'wxpay_goods_id' => '1001',
         'goods_name'     => 'iPhone6s 16G',
         'quantity'       => 1,
+        'category'       => 'FOOD_BEVERAGE',
         'price'          => 528800,
       ],],
     ],],
@@ -355,7 +361,7 @@ $response = $instance['v3/global/transactions/app']->post([
     'sub_mchid'              => '1900000109',
     'sp_mchid'               => '1900000100',
     'sp_appid'               => 'wx8888888888888888',
-    'sub_appid'              => '',
+    'sub_appid'              => 'wx8888888888888888',
     'description'            => 'image形象店-深圳腾大- QQ公仔',
     'attach'                 => '自定义数据',
     'notify_url'             => 'https://www.weixin.qq.com/wxpay/pay.php',
@@ -394,6 +400,7 @@ $response = $instance['v3/global/transactions/app']->post([
         'wxpay_goods_id' => '1001',
         'goods_name'     => 'iPhone6s 16G',
         'quantity'       => 1,
+        'category'       => 'FOOD_BEVERAGE',
         'price'          => 528800,
       ],],
     ],],

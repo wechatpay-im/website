@@ -140,12 +140,12 @@ print_r(json_decode((string) $response->getBody(), true));
 | promotion_detail | object[] {data-tooltip="对应PHP的array"} | 优惠功能
 | promotion_id {data-required data-indent=1} | string | 券ID
 | name {data-indent=1} | string | 优惠名称
-| scope {data-indent=1} | string | 优惠范围
+| scope {data-indent=1} | string | 优惠范围<br/>`GLOBAL` \| `SINGLE` 枚举值之一
 | type {data-indent=1} | string | 优惠类型<br/>`COUPON` \| `DISCOUNT` 枚举值之一
 | amount {data-required data-indent=1} | integer | 优惠券面额
 | currency {data-required data-indent=1} | string | 优惠币种
 | activity_id {data-indent=1} | string | 活动ID
-| wxpay_contribute_amount {data-indent=1} | integer | 微信出资
+| wechatpay_contribute_amount {data-indent=1} | integer | 微信出资
 | merchant_contribute_amount {data-indent=1} | integer | 商户出资
 | other_contribute_amount {data-indent=1} | integer | 其他出资
 | goods_detail {data-indent=1} | object[] {data-tooltip="对应PHP的array"} | 单品列表

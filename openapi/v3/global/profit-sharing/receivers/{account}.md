@@ -13,7 +13,6 @@ description: 商户发起添加分账接收方请求后，可通过调用本API�
 | account {data-required} | string | 接收方账号
 | query | object {data-tooltip="对应PHP的array"} | 声明请求的查询参数
 | sub_mchid {data-indent=1} | string | 子商户号
-| transaction_id {data-indent=1} | string | 微信订单号
 | appid {data-indent=1} | string | 应用ID
 | sub_appid {data-indent=1} | string | 子商户应用ID
 | type {data-indent=1} | string | 分账接收方类型<br/>`MERCHANT_ID` \| `PERSONAL_OPENID` \| `PERSONAL_SUB_OPENID` 枚举值之一
@@ -27,11 +26,10 @@ $instance->v3->global->profitSharing->receivers->_account_->getAsync([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
   'account' => '86693852',
   'query' => [
-    'sub_mchid'      => '1900000109',
-    'transaction_id' => '4208450740201411110007820472',
-    'appid'          => 'wx8888888888888888',
-    'sub_appid'      => 'wx8888888888888889',
-    'type'           => 'MERCHANT_ID',
+    'sub_mchid' => '1900000109',
+    'appid'     => 'wx8888888888888888',
+    'sub_appid' => 'wx8888888888888889',
+    'type'      => 'MERCHANT_ID',
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -45,11 +43,10 @@ $instance->chain('v3/global/profit-sharing/receivers/{account}')->getAsync([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
   'account' => '86693852',
   'query' => [
-    'sub_mchid'      => '1900000109',
-    'transaction_id' => '4208450740201411110007820472',
-    'appid'          => 'wx8888888888888888',
-    'sub_appid'      => 'wx8888888888888889',
-    'type'           => 'MERCHANT_ID',
+    'sub_mchid' => '1900000109',
+    'appid'     => 'wx8888888888888888',
+    'sub_appid' => 'wx8888888888888889',
+    'type'      => 'MERCHANT_ID',
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -63,11 +60,10 @@ $instance['v3/global/profit-sharing/receivers/{account}']->getAsync([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
   'account' => '86693852',
   'query' => [
-    'sub_mchid'      => '1900000109',
-    'transaction_id' => '4208450740201411110007820472',
-    'appid'          => 'wx8888888888888888',
-    'sub_appid'      => 'wx8888888888888889',
-    'type'           => 'MERCHANT_ID',
+    'sub_mchid' => '1900000109',
+    'appid'     => 'wx8888888888888888',
+    'sub_appid' => 'wx8888888888888889',
+    'type'      => 'MERCHANT_ID',
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -81,11 +77,10 @@ $response = $instance->v3->global->profitSharing->receivers->_account_->get([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
   'account' => '86693852',
   'query' => [
-    'sub_mchid'      => '1900000109',
-    'transaction_id' => '4208450740201411110007820472',
-    'appid'          => 'wx8888888888888888',
-    'sub_appid'      => 'wx8888888888888889',
-    'type'           => 'MERCHANT_ID',
+    'sub_mchid' => '1900000109',
+    'appid'     => 'wx8888888888888888',
+    'sub_appid' => 'wx8888888888888889',
+    'type'      => 'MERCHANT_ID',
   ],
 ]);
 print_r(json_decode((string) $response->getBody(), true));
@@ -96,11 +91,10 @@ $response = $instance->chain('v3/global/profit-sharing/receivers/{account}')->ge
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
   'account' => '86693852',
   'query' => [
-    'sub_mchid'      => '1900000109',
-    'transaction_id' => '4208450740201411110007820472',
-    'appid'          => 'wx8888888888888888',
-    'sub_appid'      => 'wx8888888888888889',
-    'type'           => 'MERCHANT_ID',
+    'sub_mchid' => '1900000109',
+    'appid'     => 'wx8888888888888888',
+    'sub_appid' => 'wx8888888888888889',
+    'type'      => 'MERCHANT_ID',
   ],
 ]);
 print_r(json_decode((string) $response->getBody(), true));
@@ -111,11 +105,10 @@ $response = $instance['v3/global/profit-sharing/receivers/{account}']->get([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
   'account' => '86693852',
   'query' => [
-    'sub_mchid'      => '1900000109',
-    'transaction_id' => '4208450740201411110007820472',
-    'appid'          => 'wx8888888888888888',
-    'sub_appid'      => 'wx8888888888888889',
-    'type'           => 'MERCHANT_ID',
+    'sub_mchid' => '1900000109',
+    'appid'     => 'wx8888888888888888',
+    'sub_appid' => 'wx8888888888888889',
+    'type'      => 'MERCHANT_ID',
   ],
 ]);
 print_r(json_decode((string) $response->getBody(), true));
@@ -134,9 +127,8 @@ print_r(json_decode((string) $response->getBody(), true));
 | scene | string | 分账场景详细描述
 | major_service | string | 接收方商户的主营业务范围
 | expected_ratio | integer | 分账接收方预计分账比例
-| file_id | string | 微信文件标识ID
-| state | string | 接收方关系状态
-| fail_reason | string | 接收关系添加失败原因
+| state | string | 接收方关系状态<br/>`INIT` \| `EFFECTIVE` \| `AUDIT_FAILED` 枚举值之一
+| fail_reason | string | 接收关系添加失败原因<br/>`PARTNERSHIP_NOT_SUPPORTED` \| `DEFAULT_ERROR` 枚举值之一
 
 {.im-table #response}
 

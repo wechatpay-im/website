@@ -22,6 +22,9 @@
 | refund {data-required data-indent=2} | integer | 退款金额
 | total {data-required data-indent=2} | integer | 原订单金额
 | currency {data-required data-indent=2} | string | 退款币种
+| from {data-indent=2} | object[] {data-tooltip="对应PHP的array"} | 退款出资来源及金额
+| fund_source {data-required data-indent=3} | string | 出资来源<br/>`FUNDS_REFUNDABLE_BALANCE` \| `ORDER_REFUNDABLE_BALANCE` 枚举值之一
+| amount {data-indent=3} | integer | 出资金额
 | notify_url {data-indent=1} | string | 退款通知地址
 
 {.im-table #request}
@@ -46,6 +49,10 @@ $instance->v3->global->refunds->postAsync([
       'refund'   => 888,
       'total'    => 888,
       'currency' => 'CNY',
+      'from'     => [[
+        'fund_source' => 'FUNDS_REFUNDABLE_BALANCE',
+        'amount'      => 888,
+      ],],
     ],
     'notify_url'     => 'https://www.weixin.qq.com/wxpay/pay.php',
   ],
@@ -74,6 +81,10 @@ $instance->chain('v3/global/refunds')->postAsync([
       'refund'   => 888,
       'total'    => 888,
       'currency' => 'CNY',
+      'from'     => [[
+        'fund_source' => 'FUNDS_REFUNDABLE_BALANCE',
+        'amount'      => 888,
+      ],],
     ],
     'notify_url'     => 'https://www.weixin.qq.com/wxpay/pay.php',
   ],
@@ -102,6 +113,10 @@ $instance['v3/global/refunds']->postAsync([
       'refund'   => 888,
       'total'    => 888,
       'currency' => 'CNY',
+      'from'     => [[
+        'fund_source' => 'FUNDS_REFUNDABLE_BALANCE',
+        'amount'      => 888,
+      ],],
     ],
     'notify_url'     => 'https://www.weixin.qq.com/wxpay/pay.php',
   ],
@@ -130,6 +145,10 @@ $response = $instance->v3->global->refunds->post([
       'refund'   => 888,
       'total'    => 888,
       'currency' => 'CNY',
+      'from'     => [[
+        'fund_source' => 'FUNDS_REFUNDABLE_BALANCE',
+        'amount'      => 888,
+      ],],
     ],
     'notify_url'     => 'https://www.weixin.qq.com/wxpay/pay.php',
   ],
@@ -155,6 +174,10 @@ $response = $instance->chain('v3/global/refunds')->post([
       'refund'   => 888,
       'total'    => 888,
       'currency' => 'CNY',
+      'from'     => [[
+        'fund_source' => 'FUNDS_REFUNDABLE_BALANCE',
+        'amount'      => 888,
+      ],],
     ],
     'notify_url'     => 'https://www.weixin.qq.com/wxpay/pay.php',
   ],
@@ -180,6 +203,10 @@ $response = $instance['v3/global/refunds']->post([
       'refund'   => 888,
       'total'    => 888,
       'currency' => 'CNY',
+      'from'     => [[
+        'fund_source' => 'FUNDS_REFUNDABLE_BALANCE',
+        'amount'      => 888,
+      ],],
     ],
     'notify_url'     => 'https://www.weixin.qq.com/wxpay/pay.php',
   ],
@@ -239,7 +266,7 @@ $instance->v3->global->refunds->getAsync([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
   'query' => [
     'transaction_id' => '1217752501201407033233368018',
-    'out_trade_no'   => '',
+    'out_trade_no'   => '1217752501201407033233368018',
     'mchid'          => '1900000109',
     'sub_mchid'      => '1900000109',
     'sp_mchid'       => '1900000100',
@@ -258,7 +285,7 @@ $instance->chain('v3/global/refunds')->getAsync([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
   'query' => [
     'transaction_id' => '1217752501201407033233368018',
-    'out_trade_no'   => '',
+    'out_trade_no'   => '1217752501201407033233368018',
     'mchid'          => '1900000109',
     'sub_mchid'      => '1900000109',
     'sp_mchid'       => '1900000100',
@@ -277,7 +304,7 @@ $instance['v3/global/refunds']->getAsync([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
   'query' => [
     'transaction_id' => '1217752501201407033233368018',
-    'out_trade_no'   => '',
+    'out_trade_no'   => '1217752501201407033233368018',
     'mchid'          => '1900000109',
     'sub_mchid'      => '1900000109',
     'sp_mchid'       => '1900000100',
@@ -296,7 +323,7 @@ $response = $instance->v3->global->refunds->get([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
   'query' => [
     'transaction_id' => '1217752501201407033233368018',
-    'out_trade_no'   => '',
+    'out_trade_no'   => '1217752501201407033233368018',
     'mchid'          => '1900000109',
     'sub_mchid'      => '1900000109',
     'sp_mchid'       => '1900000100',
@@ -312,7 +339,7 @@ $response = $instance->chain('v3/global/refunds')->get([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
   'query' => [
     'transaction_id' => '1217752501201407033233368018',
-    'out_trade_no'   => '',
+    'out_trade_no'   => '1217752501201407033233368018',
     'mchid'          => '1900000109',
     'sub_mchid'      => '1900000109',
     'sp_mchid'       => '1900000100',
@@ -328,7 +355,7 @@ $response = $instance['v3/global/refunds']->get([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
   'query' => [
     'transaction_id' => '1217752501201407033233368018',
-    'out_trade_no'   => '',
+    'out_trade_no'   => '1217752501201407033233368018',
     'mchid'          => '1900000109',
     'sub_mchid'      => '1900000109',
     'sp_mchid'       => '1900000100',
@@ -358,7 +385,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | out_refund_no {data-required data-indent=1} | string | 商户退款单号
 | channel {data-indent=1} | string | 退款渠道<br/>`ORIGINAL` \| `BALANCE` \| `OTHER_BALANCE` \| `OTHER_BANKCARD` 枚举值之一
 | recv_account {data-indent=1} | string | 退款入账账户
-| fund_source {data-indent=1} | string | 退款资金来源<br/>`REFUND_SOURCE_UNSETTLED_FUNDS` \| `REFUND_SOURCE_REchARGE_FUNDS` 枚举值之一
+| fund_source {data-indent=1} | string | 退款资金来源<br/>`REFUND_SOURCE_UNSETTLED_FUNDS` \| `REFUND_SOURCE_REchARGE_FUNDS` \| `REFUND_SOURCE_RECHARGE_FUNDS` 枚举值之一
 | success_time {data-indent=1} | string | 退款成功时间
 | create_time {data-required data-indent=1} | string | 退款创建时间
 | status {data-required data-indent=1} | string | 退款状态<br/>`SUCCESS` \| `REFUNDCLOSE` \| `PROCESSING` \| `ABNORMAL` 枚举值之一
@@ -367,9 +394,14 @@ print_r(json_decode((string) $response->getBody(), true));
 | currency {data-indent=2} | string | 货币类型
 | payer_refund {data-required data-indent=2} | integer | 用户退款金额
 | payer_currency {data-required data-indent=2} | string | 支付币种
+| settlement_refund {data-indent=2} | integer | 结算币种退款金额
+| settlement_currency {data-indent=2} | string | 结算币种
 | exchange_rate {data-required data-indent=2} | object {data-tooltip="对应PHP的array"} | 汇率
 | type {data-indent=3} | string | 汇率类型<br/>`USERPAYMENT_RATE` \| `SETTLEMENT_RATE` 枚举值之一
 | rate {data-indent=3} | integer | 汇率值
+| from {data-indent=2} | object[] {data-tooltip="对应PHP的array"} | 退款出资来源及金额
+| fund_source {data-required data-indent=3} | string | 出资来源<br/>`FUNDS_REFUNDABLE_BALANCE` \| `ORDER_REFUNDABLE_BALANCE` 枚举值之一
+| amount {data-required data-indent=3} | integer | 出资金额
 | refund_detail {data-indent=1} | object {data-tooltip="对应PHP的array"} | 优惠退款详情
 | promotion_id {data-required data-indent=2} | string | 券ID
 | scope {data-indent=2} | string | 优惠范围<br/>`GLOBAL` \| `SINGLE` 枚举值之一

@@ -23,7 +23,7 @@ description: 提交退款申请后，通过调用该接口查询退款状态。�
 ```php [异步纯链式]
 $instance->v3->global->refunds->id->_refund_id_->getAsync([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
-  'refund_id' => '',
+  'refund_id' => '1217752501201407033233368018',
   'query' => [
     'mchid'     => '1900000109',
     'sub_mchid' => '1900000109',
@@ -39,7 +39,7 @@ $instance->v3->global->refunds->id->_refund_id_->getAsync([
 ```php [异步声明式]
 $instance->chain('v3/global/refunds/id/{refund_id}')->getAsync([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
-  'refund_id' => '',
+  'refund_id' => '1217752501201407033233368018',
   'query' => [
     'mchid'     => '1900000109',
     'sub_mchid' => '1900000109',
@@ -55,7 +55,7 @@ $instance->chain('v3/global/refunds/id/{refund_id}')->getAsync([
 ```php [异步属性式]
 $instance['v3/global/refunds/id/{refund_id}']->getAsync([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
-  'refund_id' => '',
+  'refund_id' => '1217752501201407033233368018',
   'query' => [
     'mchid'     => '1900000109',
     'sub_mchid' => '1900000109',
@@ -71,7 +71,7 @@ $instance['v3/global/refunds/id/{refund_id}']->getAsync([
 ```php [同步纯链式]
 $response = $instance->v3->global->refunds->id->_refund_id_->get([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
-  'refund_id' => '',
+  'refund_id' => '1217752501201407033233368018',
   'query' => [
     'mchid'     => '1900000109',
     'sub_mchid' => '1900000109',
@@ -84,7 +84,7 @@ print_r(json_decode((string) $response->getBody(), true));
 ```php [同步声明式]
 $response = $instance->chain('v3/global/refunds/id/{refund_id}')->get([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
-  'refund_id' => '',
+  'refund_id' => '1217752501201407033233368018',
   'query' => [
     'mchid'     => '1900000109',
     'sub_mchid' => '1900000109',
@@ -97,7 +97,7 @@ print_r(json_decode((string) $response->getBody(), true));
 ```php [同步属性式]
 $response = $instance['v3/global/refunds/id/{refund_id}']->get([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
-  'refund_id' => '',
+  'refund_id' => '1217752501201407033233368018',
   'query' => [
     'mchid'     => '1900000109',
     'sub_mchid' => '1900000109',
@@ -117,7 +117,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | out_trade_no {data-required} | string | 商户原交易订单号
 | channel | string | 退款渠道<br/>`ORIGINAL` \| `BALANCE` \| `OTHER_BALANCE` \| `OTHER_BANKCARD` 枚举值之一
 | recv_account | string | 退款入账账户
-| fund_source | string | 退款资金来源<br/>`REFUND_SOURCE_UNSETTLED_FUNDS` \| `REFUND_SOURCE_REchARGE_FUNDS` 枚举值之一
+| fund_source | string | 退款资金来源<br/>`REFUND_SOURCE_UNSETTLED_FUNDS` \| `REFUND_SOURCE_REchARGE_FUNDS` \| `REFUND_SOURCE_RECHARGE_FUNDS` \| `FUNDS_REFUNDABLE_BALANCE` \| `ORDER_REFUNDABLE_BALANCE` 枚举值之一
 | success_time | string | 退款成功时间
 | create_time {data-required} | string | 退款创建时间
 | status {data-required} | string | 退款状态<br/>`SUCCESS` \| `REFUNDCLOSE` \| `PROCESSING` \| `ABNORMAL` 枚举值之一

@@ -2171,6 +2171,16 @@ function openapiSidebar() {
               ].map(transArrayItem),
             },
             {
+              text: '境外押金',
+              collapsed: true,
+              items: [
+                ['押金支付(付款码支付)', '/openapi/v3/global/micropay/transactions/pay#DEPOSIT'],
+                ['押金消费', '/openapi/v3/global/settle/deposit-orders/{out_trade_no}/consume'],
+                ['押金消费查询', '/openapi/v3/global/settle/deposit-orders/{out_trade_no}'],
+                ['押金撤销', '/openapi/v3/global/settle/deposit-orders/{out_trade_no}/reverse'],
+              ].map(transArrayItem),
+            },
+            {
               text: '消费者投诉',
               collapsed: true,
               items: [

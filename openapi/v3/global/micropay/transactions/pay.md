@@ -21,6 +21,7 @@ description: 通过本接口提交微信支付付款码支付订单。
 | attach {data-indent=1} | string | 商户数据
 | out_trade_no {data-required data-indent=1} | string | 商户订单号
 | goods_tag {data-indent=1} | string | 商品标记
+| deposit {data-indent=1} | string | 是否押金支付<br/>`Y` \| `N` 枚举值之一
 | trade_type {data-required data-indent=1} | string | 交易类型
 | limit_pay {data-indent=1} | string | 指定支付方式
 | merchant_category_code {data-required data-indent=1} | string | MCC码
@@ -46,9 +47,12 @@ description: 通过本接口提交微信支付付款码支付订单。
 | wxpay_goods_id {data-indent=3} | string | 微信侧商品编码
 | goods_name {data-indent=3} | string | 商品名称
 | quantity {data-required data-indent=3} | integer | 商品数量
+| category {data-indent=3} | string | 商品种类
 | price {data-required data-indent=3} | integer | 商品单价
 
 {.im-table #request}
+
+- 是否押金支付(**deposit**)字段传值"**Y**"，即标记为**境外押金支付**产品范畴 {#DEPOSIT}
 
 ::: code-group
 
@@ -66,6 +70,7 @@ $instance->v3->global->micropay->transactions->pay->postAsync([
     'attach'                 => '自定义数据',
     'out_trade_no'           => '1217752501201407033233368018',
     'goods_tag'              => 'WXG',
+    'deposit'                => 'Y',
     'trade_type'             => 'MICROPAY',
     'limit_pay'              => 'no_credit',
     'merchant_category_code' => '1011',
@@ -95,6 +100,7 @@ $instance->v3->global->micropay->transactions->pay->postAsync([
         'wxpay_goods_id' => '1001',
         'goods_name'     => 'iPhone6s 16G',
         'quantity'       => 1,
+        'category'       => 'FOOD_BEVERAGE',
         'price'          => 528800,
       ],],
     ],],
@@ -120,6 +126,7 @@ $instance->chain('v3/global/micropay/transactions/pay')->postAsync([
     'attach'                 => '自定义数据',
     'out_trade_no'           => '1217752501201407033233368018',
     'goods_tag'              => 'WXG',
+    'deposit'                => 'Y',
     'trade_type'             => 'MICROPAY',
     'limit_pay'              => 'no_credit',
     'merchant_category_code' => '1011',
@@ -149,6 +156,7 @@ $instance->chain('v3/global/micropay/transactions/pay')->postAsync([
         'wxpay_goods_id' => '1001',
         'goods_name'     => 'iPhone6s 16G',
         'quantity'       => 1,
+        'category'       => 'FOOD_BEVERAGE',
         'price'          => 528800,
       ],],
     ],],
@@ -174,6 +182,7 @@ $instance['v3/global/micropay/transactions/pay']->postAsync([
     'attach'                 => '自定义数据',
     'out_trade_no'           => '1217752501201407033233368018',
     'goods_tag'              => 'WXG',
+    'deposit'                => 'Y',
     'trade_type'             => 'MICROPAY',
     'limit_pay'              => 'no_credit',
     'merchant_category_code' => '1011',
@@ -203,6 +212,7 @@ $instance['v3/global/micropay/transactions/pay']->postAsync([
         'wxpay_goods_id' => '1001',
         'goods_name'     => 'iPhone6s 16G',
         'quantity'       => 1,
+        'category'       => 'FOOD_BEVERAGE',
         'price'          => 528800,
       ],],
     ],],
@@ -228,6 +238,7 @@ $response = $instance->v3->global->micropay->transactions->pay->post([
     'attach'                 => '自定义数据',
     'out_trade_no'           => '1217752501201407033233368018',
     'goods_tag'              => 'WXG',
+    'deposit'                => 'Y',
     'trade_type'             => 'MICROPAY',
     'limit_pay'              => 'no_credit',
     'merchant_category_code' => '1011',
@@ -257,6 +268,7 @@ $response = $instance->v3->global->micropay->transactions->pay->post([
         'wxpay_goods_id' => '1001',
         'goods_name'     => 'iPhone6s 16G',
         'quantity'       => 1,
+        'category'       => 'FOOD_BEVERAGE',
         'price'          => 528800,
       ],],
     ],],
@@ -279,6 +291,7 @@ $response = $instance->chain('v3/global/micropay/transactions/pay')->post([
     'attach'                 => '自定义数据',
     'out_trade_no'           => '1217752501201407033233368018',
     'goods_tag'              => 'WXG',
+    'deposit'                => 'Y',
     'trade_type'             => 'MICROPAY',
     'limit_pay'              => 'no_credit',
     'merchant_category_code' => '1011',
@@ -308,6 +321,7 @@ $response = $instance->chain('v3/global/micropay/transactions/pay')->post([
         'wxpay_goods_id' => '1001',
         'goods_name'     => 'iPhone6s 16G',
         'quantity'       => 1,
+        'category'       => 'FOOD_BEVERAGE',
         'price'          => 528800,
       ],],
     ],],
@@ -330,6 +344,7 @@ $response = $instance['v3/global/micropay/transactions/pay']->post([
     'attach'                 => '自定义数据',
     'out_trade_no'           => '1217752501201407033233368018',
     'goods_tag'              => 'WXG',
+    'deposit'                => 'Y',
     'trade_type'             => 'MICROPAY',
     'limit_pay'              => 'no_credit',
     'merchant_category_code' => '1011',
@@ -359,6 +374,7 @@ $response = $instance['v3/global/micropay/transactions/pay']->post([
         'wxpay_goods_id' => '1001',
         'goods_name'     => 'iPhone6s 16G',
         'quantity'       => 1,
+        'category'       => 'FOOD_BEVERAGE',
         'price'          => 528800,
       ],],
     ],],
@@ -393,11 +409,11 @@ print_r(json_decode((string) $response->getBody(), true));
 | total {data-required data-indent=1} | integer | 订单金额
 | currency {data-indent=1} | string | 货币类型
 | payer_total {data-required data-indent=1} | integer | 用户支付金额
-| payer _currency {data-indent=1} | string | 支付货币类型
+| payer_currency {data-indent=1} | string | 支付货币类型
 | exchange_rate {data-indent=1} | object {data-tooltip="对应PHP的array"} | 汇率
 | type {data-indent=2} | string | 汇率类型<br/>`SETTLEMENT_RATE` 枚举值
 | rate {data-indent=2} | integer | 汇率值
-| detail | object[] {data-tooltip="对应PHP的array"} | 优惠功能
+| promotion_detail | object[] {data-tooltip="对应PHP的array"} | 优惠功能
 | promotion_id {data-required data-indent=1} | string | 券ID
 | name {data-indent=1} | string | 优惠名称
 | scope {data-indent=1} | string | 优惠范围<br/>`GLOBAL` \| `SINGLE` 枚举值之一
@@ -416,4 +432,4 @@ print_r(json_decode((string) $response->getBody(), true));
 
 {.im-table #response}
 
-参阅 [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4013010527)
+参阅 [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4013010527) [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4039153915)
