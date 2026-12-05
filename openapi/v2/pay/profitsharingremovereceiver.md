@@ -11,6 +11,7 @@ description: 服务商代子商户发起删除分账接收方请求，删除后�
 | --- | --- | ---
 | xml {data-required} | object {data-tooltip="对应PHP的array"} | 声明请求的`XML`数据结构
 | mch_id {data-required data-indent=1} | string | 商户号
+| brand_mch_id {data-indent=1} | string | 品牌主商户号
 | sub_mch_id {data-indent=1} | string | 子商户号
 | appid {data-required data-indent=1} | string | 公众账号ID
 | sub_appid {data-indent=1} | string | 子商户公众账号ID
@@ -27,12 +28,13 @@ description: 服务商代子商户发起删除分账接收方请求，删除后�
 ```php [异步纯链式]
 $instance->v2->pay->profitsharingremovereceiver->postAsync([
   'xml' => [
-    'mch_id'     => '1900000100',
-    'sub_mch_id' => '1900000109',
-    'appid'      => 'wx8888888888888888',
-    'sub_appid'  => 'wx8888888888888888',
-    'sign_type'  => 'HMAC-SHA256',
-    'receiver'   => \json_encode([
+    'mch_id'       => '1900000100',
+    'brand_mch_id' => '1900000109',
+    'sub_mch_id'   => '1900000109',
+    'appid'        => 'wx8888888888888888',
+    'sub_appid'    => 'wx8888888888888888',
+    'sign_type'    => 'HMAC-SHA256',
+    'receiver'     => \json_encode([
       'type'    => 'MERCHANT_ID',
       'account' => '190001001',
     ]),
@@ -47,12 +49,13 @@ $instance->v2->pay->profitsharingremovereceiver->postAsync([
 ```php [异步声明式]
 $instance->chain('v2/pay/profitsharingremovereceiver')->postAsync([
   'xml' => [
-    'mch_id'     => '1900000100',
-    'sub_mch_id' => '1900000109',
-    'appid'      => 'wx8888888888888888',
-    'sub_appid'  => 'wx8888888888888888',
-    'sign_type'  => 'HMAC-SHA256',
-    'receiver'   => \json_encode([
+    'mch_id'       => '1900000100',
+    'brand_mch_id' => '1900000109',
+    'sub_mch_id'   => '1900000109',
+    'appid'        => 'wx8888888888888888',
+    'sub_appid'    => 'wx8888888888888888',
+    'sign_type'    => 'HMAC-SHA256',
+    'receiver'     => \json_encode([
       'type'    => 'MERCHANT_ID',
       'account' => '190001001',
     ]),
@@ -67,12 +70,13 @@ $instance->chain('v2/pay/profitsharingremovereceiver')->postAsync([
 ```php [异步属性式]
 $instance['v2/pay/profitsharingremovereceiver']->postAsync([
   'xml' => [
-    'mch_id'     => '1900000100',
-    'sub_mch_id' => '1900000109',
-    'appid'      => 'wx8888888888888888',
-    'sub_appid'  => 'wx8888888888888888',
-    'sign_type'  => 'HMAC-SHA256',
-    'receiver'   => \json_encode([
+    'mch_id'       => '1900000100',
+    'brand_mch_id' => '1900000109',
+    'sub_mch_id'   => '1900000109',
+    'appid'        => 'wx8888888888888888',
+    'sub_appid'    => 'wx8888888888888888',
+    'sign_type'    => 'HMAC-SHA256',
+    'receiver'     => \json_encode([
       'type'    => 'MERCHANT_ID',
       'account' => '190001001',
     ]),
@@ -87,12 +91,13 @@ $instance['v2/pay/profitsharingremovereceiver']->postAsync([
 ```php [同步纯链式]
 $response = $instance->v2->pay->profitsharingremovereceiver->post([
   'xml' => [
-    'mch_id'     => '1900000100',
-    'sub_mch_id' => '1900000109',
-    'appid'      => 'wx8888888888888888',
-    'sub_appid'  => 'wx8888888888888888',
-    'sign_type'  => 'HMAC-SHA256',
-    'receiver'   => \json_encode([
+    'mch_id'       => '1900000100',
+    'brand_mch_id' => '1900000109',
+    'sub_mch_id'   => '1900000109',
+    'appid'        => 'wx8888888888888888',
+    'sub_appid'    => 'wx8888888888888888',
+    'sign_type'    => 'HMAC-SHA256',
+    'receiver'     => \json_encode([
       'type'    => 'MERCHANT_ID',
       'account' => '190001001',
     ]),
@@ -104,12 +109,13 @@ print_r(\WeChatPay\Transformer::toArray((string) $response->getBody()));
 ```php [同步声明式]
 $response = $instance->chain('v2/pay/profitsharingremovereceiver')->post([
   'xml' => [
-    'mch_id'     => '1900000100',
-    'sub_mch_id' => '1900000109',
-    'appid'      => 'wx8888888888888888',
-    'sub_appid'  => 'wx8888888888888888',
-    'sign_type'  => 'HMAC-SHA256',
-    'receiver'   => \json_encode([
+    'mch_id'       => '1900000100',
+    'brand_mch_id' => '1900000109',
+    'sub_mch_id'   => '1900000109',
+    'appid'        => 'wx8888888888888888',
+    'sub_appid'    => 'wx8888888888888888',
+    'sign_type'    => 'HMAC-SHA256',
+    'receiver'     => \json_encode([
       'type'    => 'MERCHANT_ID',
       'account' => '190001001',
     ]),
@@ -121,12 +127,13 @@ print_r(\WeChatPay\Transformer::toArray((string) $response->getBody()));
 ```php [同步属性式]
 $response = $instance['v2/pay/profitsharingremovereceiver']->post([
   'xml' => [
-    'mch_id'     => '1900000100',
-    'sub_mch_id' => '1900000109',
-    'appid'      => 'wx8888888888888888',
-    'sub_appid'  => 'wx8888888888888888',
-    'sign_type'  => 'HMAC-SHA256',
-    'receiver'   => \json_encode([
+    'mch_id'       => '1900000100',
+    'brand_mch_id' => '1900000109',
+    'sub_mch_id'   => '1900000109',
+    'appid'        => 'wx8888888888888888',
+    'sub_appid'    => 'wx8888888888888888',
+    'sign_type'    => 'HMAC-SHA256',
+    'receiver'     => \json_encode([
       'type'    => 'MERCHANT_ID',
       'account' => '190001001',
     ]),
