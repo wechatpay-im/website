@@ -24,6 +24,7 @@ description: 收银员使用扫码设备读取微信用户付款码以后，二�
 | amount {data-required data-indent=1} | object {data-tooltip="对应PHP的array"} | 订单金额
 | total {data-required data-indent=2} | number | 总金额
 | currency {data-indent=2} | string | 货币类型
+| limit_pay {data-indent=1} | string | 指定支付方式<br/>`no_balance` \| `no_credit` \| `no_debit` \| `balance_only` 枚举值之一
 | scene_info {data-required data-indent=1} | object {data-tooltip="对应PHP的array"} | 场景信息
 | device_id {data-indent=2} | string | 商户端设备号
 | device_ip {data-indent=2} | string | 商户端设备 IP
@@ -65,6 +66,7 @@ $instance->v3->pay->partner->transactions->codepay->postAsync([
       'total'    => 100,
       'currency' => 'CNY',
     ],
+    'limit_pay'      => 'no_credit',
     'scene_info'     => [
       'device_id'  => '013467007045764',
       'device_ip'  => '128.0.0.1',
@@ -114,6 +116,7 @@ $instance->chain('v3/pay/partner/transactions/codepay')->postAsync([
       'total'    => 100,
       'currency' => 'CNY',
     ],
+    'limit_pay'      => 'no_credit',
     'scene_info'     => [
       'device_id'  => '013467007045764',
       'device_ip'  => '128.0.0.1',
@@ -163,6 +166,7 @@ $instance['v3/pay/partner/transactions/codepay']->postAsync([
       'total'    => 100,
       'currency' => 'CNY',
     ],
+    'limit_pay'      => 'no_credit',
     'scene_info'     => [
       'device_id'  => '013467007045764',
       'device_ip'  => '128.0.0.1',
@@ -212,6 +216,7 @@ $response = $instance->v3->pay->partner->transactions->codepay->post([
       'total'    => 100,
       'currency' => 'CNY',
     ],
+    'limit_pay'      => 'no_credit',
     'scene_info'     => [
       'device_id'  => '013467007045764',
       'device_ip'  => '128.0.0.1',
@@ -258,6 +263,7 @@ $response = $instance->chain('v3/pay/partner/transactions/codepay')->post([
       'total'    => 100,
       'currency' => 'CNY',
     ],
+    'limit_pay'      => 'no_credit',
     'scene_info'     => [
       'device_id'  => '013467007045764',
       'device_ip'  => '128.0.0.1',
@@ -304,6 +310,7 @@ $response = $instance['v3/pay/partner/transactions/codepay']->post([
       'total'    => 100,
       'currency' => 'CNY',
     ],
+    'limit_pay'      => 'no_credit',
     'scene_info'     => [
       'device_id'  => '013467007045764',
       'device_ip'  => '128.0.0.1',

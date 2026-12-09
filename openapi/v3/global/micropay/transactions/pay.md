@@ -23,7 +23,7 @@ description: 通过本接口提交微信支付付款码支付订单。
 | goods_tag {data-indent=1} | string | 商品标记
 | deposit {data-indent=1} | string | 是否押金支付<br/>`Y` \| `N` 枚举值之一
 | trade_type {data-required data-indent=1} | string | 交易类型
-| limit_pay {data-indent=1} | string | 指定支付方式
+| limit_pay {data-indent=1} | string | 指定支付方式<br/>`no_balance` \| `no_credit` \| `no_debit` \| `balance_only` 枚举值之一
 | merchant_category_code {data-required data-indent=1} | string | MCC码
 | payer {data-indent=1} | object {data-tooltip="对应PHP的array"} | 支付者
 | auth_code {data-required data-indent=2} | string | 授权码

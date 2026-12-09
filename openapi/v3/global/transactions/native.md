@@ -23,7 +23,7 @@ description: 通过本接口提交微信支付扫码支付订单
 | out_trade_no {data-required data-indent=1} | string | 商户订单号
 | goods_tag {data-indent=1} | string | 商品标记
 | trade_type {data-required data-indent=1} | string | 交易类型<br/>`NATIVE` 枚举值
-| limit_pay {data-indent=1} | string | 指定支付方式
+| limit_pay {data-indent=1} | string | 指定支付方式<br/>`no_balance` \| `no_credit` \| `no_debit` \| `balance_only` 枚举值之一
 | time_start {data-indent=1} | string | 交易起始时间
 | time_expire {data-indent=1} | string | 交易结束时间
 | merchant_category_code {data-required data-indent=1} | string | MCC码

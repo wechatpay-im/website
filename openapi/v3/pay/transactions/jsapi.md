@@ -18,6 +18,7 @@ description: 除付款码支付场景以外，商户系统先调用该接口在�
 | amount {data-required data-indent=1} | object {data-tooltip="对应PHP的array"} | 订单金额
 | total {data-required data-indent=2} | integer | 总金额
 | currency {data-indent=2} | string | 货币类型
+| limit_pay {data-indent=1} | string | 指定支付方式<br/>`no_balance` \| `no_credit` \| `no_debit` \| `balance_only` 枚举值之一
 | time_expire {data-indent=1} | string | 交易结束时间
 | notify_url {data-required data-indent=1} | string | 通知地址
 | goods_tag {data-indent=1} | string | 订单优惠标记
@@ -67,6 +68,7 @@ $instance->v3->pay->transactions->jsapi->postAsync([
       'total'    => 100,
       'currency' => 'CNY',
     ],
+    'limit_pay'      => 'no_credit',
     'time_expire'    => '2018-06-08T10:34:56+08:00',
     'notify_url'     => 'https://www.weixin.qq.com/wxpay/pay.php',
     'goods_tag'      => 'WXG',
@@ -127,6 +129,7 @@ $instance->chain('v3/pay/transactions/jsapi')->postAsync([
       'total'    => 100,
       'currency' => 'CNY',
     ],
+    'limit_pay'      => 'no_credit',
     'time_expire'    => '2018-06-08T10:34:56+08:00',
     'notify_url'     => 'https://www.weixin.qq.com/wxpay/pay.php',
     'goods_tag'      => 'WXG',
@@ -187,6 +190,7 @@ $instance['v3/pay/transactions/jsapi']->postAsync([
       'total'    => 100,
       'currency' => 'CNY',
     ],
+    'limit_pay'      => 'no_credit',
     'time_expire'    => '2018-06-08T10:34:56+08:00',
     'notify_url'     => 'https://www.weixin.qq.com/wxpay/pay.php',
     'goods_tag'      => 'WXG',
@@ -247,6 +251,7 @@ $response = $instance->v3->pay->transactions->jsapi->post([
       'total'    => 100,
       'currency' => 'CNY',
     ],
+    'limit_pay'      => 'no_credit',
     'time_expire'    => '2018-06-08T10:34:56+08:00',
     'notify_url'     => 'https://www.weixin.qq.com/wxpay/pay.php',
     'goods_tag'      => 'WXG',
@@ -304,6 +309,7 @@ $response = $instance->chain('v3/pay/transactions/jsapi')->post([
       'total'    => 100,
       'currency' => 'CNY',
     ],
+    'limit_pay'      => 'no_credit',
     'time_expire'    => '2018-06-08T10:34:56+08:00',
     'notify_url'     => 'https://www.weixin.qq.com/wxpay/pay.php',
     'goods_tag'      => 'WXG',
@@ -361,6 +367,7 @@ $response = $instance['v3/pay/transactions/jsapi']->post([
       'total'    => 100,
       'currency' => 'CNY',
     ],
+    'limit_pay'      => 'no_credit',
     'time_expire'    => '2018-06-08T10:34:56+08:00',
     'notify_url'     => 'https://www.weixin.qq.com/wxpay/pay.php',
     'goods_tag'      => 'WXG',
