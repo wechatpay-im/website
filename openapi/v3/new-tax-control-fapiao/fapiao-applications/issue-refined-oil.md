@@ -54,6 +54,7 @@ description: 商户完成收款后，调用本接口开具成品油行业电子�
 | out_trade_no {data-indent=3} | string | 支付商户订单号
 | amount {data-required data-indent=3} | integer | 交易金额
 | remark {data-indent=2} | string | 发票备注
+| subtract_tax_levy_code {data-indent=2} | string | 减按征税类型代码<br/>`PRIOR_3_PERCENT_INVOICE_CORRECTION` \| `WAIVE_1_PERCENT_REDUCED_RATE` 枚举值之一
 | headers {data-required} | object {data-tooltip="对应PHP的array"} | 声明请求的头参数
 | Wechatpay-Serial {data-required data-indent=1} | string | 微信支付公钥ID/平台证书序列号
 
@@ -112,6 +113,7 @@ $instance->v3->newTaxControlFapiao->fapiaoApplications->issueRefinedOil->postAsy
         'amount'         => 382895,
       ],],
       'remark'                      => '备注',
+      'subtract_tax_levy_code'      => 'PRIOR_3_PERCENT_INVOICE_CORRECTION',
     ],
   ],
   'headers' => [
@@ -175,6 +177,7 @@ $instance->chain('v3/new-tax-control-fapiao/fapiao-applications/issue-refined-oi
         'amount'         => 382895,
       ],],
       'remark'                      => '备注',
+      'subtract_tax_levy_code'      => 'PRIOR_3_PERCENT_INVOICE_CORRECTION',
     ],
   ],
   'headers' => [
@@ -238,6 +241,7 @@ $instance['v3/new-tax-control-fapiao/fapiao-applications/issue-refined-oil']->po
         'amount'         => 382895,
       ],],
       'remark'                      => '备注',
+      'subtract_tax_levy_code'      => 'PRIOR_3_PERCENT_INVOICE_CORRECTION',
     ],
   ],
   'headers' => [
@@ -301,6 +305,7 @@ $response = $instance->v3->newTaxControlFapiao->fapiaoApplications->issueRefined
         'amount'         => 382895,
       ],],
       'remark'                      => '备注',
+      'subtract_tax_levy_code'      => 'PRIOR_3_PERCENT_INVOICE_CORRECTION',
     ],
   ],
   'headers' => [
@@ -361,6 +366,7 @@ $response = $instance->chain('v3/new-tax-control-fapiao/fapiao-applications/issu
         'amount'         => 382895,
       ],],
       'remark'                      => '备注',
+      'subtract_tax_levy_code'      => 'PRIOR_3_PERCENT_INVOICE_CORRECTION',
     ],
   ],
   'headers' => [
@@ -421,6 +427,7 @@ $response = $instance['v3/new-tax-control-fapiao/fapiao-applications/issue-refin
         'amount'         => 382895,
       ],],
       'remark'                      => '备注',
+      'subtract_tax_levy_code'      => 'PRIOR_3_PERCENT_INVOICE_CORRECTION',
     ],
   ],
   'headers' => [

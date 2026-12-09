@@ -167,6 +167,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | --- | --- | ---
 | card_appid {data-required} | string | 插卡公众号AppID
 | card_id {data-required} | string | 卡券模板id
+| special_fapiao_card_id | string | 专用发票卡券模板ID
 
 {.im-table #response}
 

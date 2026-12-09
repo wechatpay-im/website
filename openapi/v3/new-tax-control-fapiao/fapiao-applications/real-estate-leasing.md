@@ -59,6 +59,7 @@ description: 商户完成收款后，调用本接口开具不动产租赁行业�
 | out_trade_no {data-indent=3} | string | 支付商户订单号
 | amount {data-required data-indent=3} | integer | 交易金额
 | remark {data-indent=2} | string | 发票备注
+| subtract_tax_levy_code {data-indent=2} | string | 减按征税代码类型<br/>`PERSONAL_HOUSE_RENTAL` \| `HOUSE_RENTAL` \| `PRIOR_3_PERCENT_INVOICE_CORRECTION` \| `WAIVE_1_PERCENT_REDUCED_RATE` 枚举值之一
 | headers {data-required} | object {data-tooltip="对应PHP的array"} | 声明请求的头参数
 | Wechatpay-Serial {data-required data-indent=1} | string | 微信支付公钥ID/平台证书序列号
 
@@ -122,6 +123,7 @@ $instance->v3->newTaxControlFapiao->fapiaoApplications->realEstateLeasing->postA
         'amount'         => 382895,
       ],],
       'remark'                      => '备注',
+      'subtract_tax_levy_code'      => 'PERSONAL_HOUSE_RENTAL',
     ],
   ],
   'headers' => [
@@ -190,6 +192,7 @@ $instance->chain('v3/new-tax-control-fapiao/fapiao-applications/real-estate-leas
         'amount'         => 382895,
       ],],
       'remark'                      => '备注',
+      'subtract_tax_levy_code'      => 'PERSONAL_HOUSE_RENTAL',
     ],
   ],
   'headers' => [
@@ -258,6 +261,7 @@ $instance['v3/new-tax-control-fapiao/fapiao-applications/real-estate-leasing']->
         'amount'         => 382895,
       ],],
       'remark'                      => '备注',
+      'subtract_tax_levy_code'      => 'PERSONAL_HOUSE_RENTAL',
     ],
   ],
   'headers' => [
@@ -326,6 +330,7 @@ $response = $instance->v3->newTaxControlFapiao->fapiaoApplications->realEstateLe
         'amount'         => 382895,
       ],],
       'remark'                      => '备注',
+      'subtract_tax_levy_code'      => 'PERSONAL_HOUSE_RENTAL',
     ],
   ],
   'headers' => [
@@ -391,6 +396,7 @@ $response = $instance->chain('v3/new-tax-control-fapiao/fapiao-applications/real
         'amount'         => 382895,
       ],],
       'remark'                      => '备注',
+      'subtract_tax_levy_code'      => 'PERSONAL_HOUSE_RENTAL',
     ],
   ],
   'headers' => [
@@ -456,6 +462,7 @@ $response = $instance['v3/new-tax-control-fapiao/fapiao-applications/real-estate
         'amount'         => 382895,
       ],],
       'remark'                      => '备注',
+      'subtract_tax_levy_code'      => 'PERSONAL_HOUSE_RENTAL',
     ],
   ],
   'headers' => [
