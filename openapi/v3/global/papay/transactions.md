@@ -28,6 +28,11 @@ description: 可应用于定期扣款或需事后扣款以期提高效率的场�
 | scene_info {data-indent=1} | object {data-tooltip="对应PHP的array"} | 场景信息
 | device_id {data-indent=2} | string | 商户端设备号
 | device_ip {data-indent=2} | string | 商户端设备IP
+| detail {data-indent=1} | object {data-tooltip="对应PHP的array"} | 商品信息
+| goods_detail {data-required data-indent=2} | object[] {data-tooltip="对应PHP的array"} | 商品列表
+| goods_name {data-indent=3} | string | 商品名称
+| quantity {data-required data-indent=3} | integer | 商品数量
+| category {data-indent=3} | string | 商品种类
 
 {.im-table #request}
 
@@ -55,6 +60,13 @@ $instance->v3->global->papay->transactions->postAsync([
     'scene_info'             => [
       'device_id' => '013467007045764',
       'device_ip' => '128.0.0.1',
+    ],
+    'detail'                 => [
+      'goods_detail' => [[
+        'goods_name' => 'iPhone6s 16G',
+        'quantity'   => 1,
+        'category'   => 'FOOD_BEVERAGE ; 50201700',
+      ],],
     ],
   ],
 ])
@@ -87,6 +99,13 @@ $instance->chain('v3/global/papay/transactions')->postAsync([
       'device_id' => '013467007045764',
       'device_ip' => '128.0.0.1',
     ],
+    'detail'                 => [
+      'goods_detail' => [[
+        'goods_name' => 'iPhone6s 16G',
+        'quantity'   => 1,
+        'category'   => 'FOOD_BEVERAGE ; 50201700',
+      ],],
+    ],
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -117,6 +136,13 @@ $instance['v3/global/papay/transactions']->postAsync([
     'scene_info'             => [
       'device_id' => '013467007045764',
       'device_ip' => '128.0.0.1',
+    ],
+    'detail'                 => [
+      'goods_detail' => [[
+        'goods_name' => 'iPhone6s 16G',
+        'quantity'   => 1,
+        'category'   => 'FOOD_BEVERAGE ; 50201700',
+      ],],
     ],
   ],
 ])
@@ -149,6 +175,13 @@ $response = $instance->v3->global->papay->transactions->post([
       'device_id' => '013467007045764',
       'device_ip' => '128.0.0.1',
     ],
+    'detail'                 => [
+      'goods_detail' => [[
+        'goods_name' => 'iPhone6s 16G',
+        'quantity'   => 1,
+        'category'   => 'FOOD_BEVERAGE ; 50201700',
+      ],],
+    ],
   ],
 ]);
 print_r(json_decode((string) $response->getBody(), true));
@@ -176,6 +209,13 @@ $response = $instance->chain('v3/global/papay/transactions')->post([
     'scene_info'             => [
       'device_id' => '013467007045764',
       'device_ip' => '128.0.0.1',
+    ],
+    'detail'                 => [
+      'goods_detail' => [[
+        'goods_name' => 'iPhone6s 16G',
+        'quantity'   => 1,
+        'category'   => 'FOOD_BEVERAGE ; 50201700',
+      ],],
     ],
   ],
 ]);
@@ -205,6 +245,13 @@ $response = $instance['v3/global/papay/transactions']->post([
       'device_id' => '013467007045764',
       'device_ip' => '128.0.0.1',
     ],
+    'detail'                 => [
+      'goods_detail' => [[
+        'goods_name' => 'iPhone6s 16G',
+        'quantity'   => 1,
+        'category'   => 'FOOD_BEVERAGE ; 50201700',
+      ],],
+    ],
   ],
 ]);
 print_r(json_decode((string) $response->getBody(), true));
@@ -228,6 +275,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | success_time {data-required} | string | 支付完成时间
 | trade_state {data-required} | string | 交易状态<br/>`SUCCESS` \| `REFUND` \| `NOTPAY` \| `CLOSED` \| `PAYERROR` \| `USERPAYING` 枚举值之一
 | trade_state_desc {data-required} | string | 交易状态描述
+| merchant_category_code {data-required} | string | MCC码
 | payer {data-required} | object {data-tooltip="对应PHP的array"} | 支付者
 | openid {data-indent=1} | string | 用户标识
 | sp_openid {data-indent=1} | string | 机构用户标识

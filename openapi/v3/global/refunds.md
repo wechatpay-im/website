@@ -239,7 +239,7 @@ print_r(json_decode((string) $response->getBody(), true));
 
 {.im-table #response}
 
-参阅 [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4012354681)
+参阅 [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4012354441) [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4012354481) [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4012354535) [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4012354571) [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4012354599) [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4012354681) [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4012354831) [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4013013831) [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4014096458) [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4039006302)
 
 ## 查询所有退款 {#get}
 
@@ -414,4 +414,4 @@ print_r(json_decode((string) $response->getBody(), true));
 
 {.im-table #response}
 
-参阅 [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4012354686)
+参阅 [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4012354443) [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4012354483) [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4012354537) [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4012354573) [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4012354601) [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4012354686) [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4012354860) [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4013013861) [官方文档](https://pay.weixin.qq.com/doc/global/v3/zh/4039006316)

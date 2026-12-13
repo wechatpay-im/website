@@ -133,4 +133,4 @@ print_r(\WeChatPay\Transformer::toArray((string) $response->getBody()));
 
 {.im-table #response}
 
-参阅 [官方文档](https://pay.weixin.qq.com/doc/v2/merchant/4011937195) [官方文档](https://pay.weixin.qq.com/doc/v2/partner/4011989264) [官方文档](https://pay.weixin.qq.com/doc/global/v2/zh/4013634974)
+参阅 [官方文档](https://pay.weixin.qq.com/doc/global/v2/zh/4013634974) [官方文档](https://pay.weixin.qq.com/doc/v2/merchant/4011937195) [官方文档](https://pay.weixin.qq.com/doc/v2/partner/4011989264)

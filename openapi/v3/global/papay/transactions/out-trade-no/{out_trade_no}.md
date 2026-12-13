@@ -10,7 +10,7 @@ description: 该接口提供所有微信支付订单的查询，商户可以通�
 | 请求参数 | 类型 {.type} | 描述 {.desc}
 | --- | --- | ---
 | base_uri | string | 声明接入点`https://apihk.mch.weixin.qq.com/`(香港接入)
-| transaction_id {data-required} | string | 商户订单号
+| out_trade_no {data-required} | string | 商户订单号
 | query {data-required} | object {data-tooltip="对应PHP的array"} | 声明请求的查询参数
 | sub_mchid {data-required data-indent=1} | string | 子商户号
 
@@ -21,7 +21,7 @@ description: 该接口提供所有微信支付订单的查询，商户可以通�
 ```php [异步纯链式]
 $instance->v3->global->papay->transactions->outTradeNo->_out_trade_no_->getAsync([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
-  'transaction_id' => '1217752501201407033233368018',
+  'out_trade_no' => '1217752501201407033233368018',
   'query' => [
     'sub_mchid' => '1900000109',
   ],
@@ -35,7 +35,7 @@ $instance->v3->global->papay->transactions->outTradeNo->_out_trade_no_->getAsync
 ```php [异步声明式]
 $instance->chain('v3/global/papay/transactions/out-trade-no/{out_trade_no}')->getAsync([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
-  'transaction_id' => '1217752501201407033233368018',
+  'out_trade_no' => '1217752501201407033233368018',
   'query' => [
     'sub_mchid' => '1900000109',
   ],
@@ -49,7 +49,7 @@ $instance->chain('v3/global/papay/transactions/out-trade-no/{out_trade_no}')->ge
 ```php [异步属性式]
 $instance['v3/global/papay/transactions/out-trade-no/{out_trade_no}']->getAsync([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
-  'transaction_id' => '1217752501201407033233368018',
+  'out_trade_no' => '1217752501201407033233368018',
   'query' => [
     'sub_mchid' => '1900000109',
   ],
@@ -63,7 +63,7 @@ $instance['v3/global/papay/transactions/out-trade-no/{out_trade_no}']->getAsync(
 ```php [同步纯链式]
 $response = $instance->v3->global->papay->transactions->outTradeNo->_out_trade_no_->get([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
-  'transaction_id' => '1217752501201407033233368018',
+  'out_trade_no' => '1217752501201407033233368018',
   'query' => [
     'sub_mchid' => '1900000109',
   ],
@@ -74,7 +74,7 @@ print_r(json_decode((string) $response->getBody(), true));
 ```php [同步声明式]
 $response = $instance->chain('v3/global/papay/transactions/out-trade-no/{out_trade_no}')->get([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
-  'transaction_id' => '1217752501201407033233368018',
+  'out_trade_no' => '1217752501201407033233368018',
   'query' => [
     'sub_mchid' => '1900000109',
   ],
@@ -85,7 +85,7 @@ print_r(json_decode((string) $response->getBody(), true));
 ```php [同步属性式]
 $response = $instance['v3/global/papay/transactions/out-trade-no/{out_trade_no}']->get([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
-  'transaction_id' => '1217752501201407033233368018',
+  'out_trade_no' => '1217752501201407033233368018',
   'query' => [
     'sub_mchid' => '1900000109',
   ],
@@ -109,8 +109,9 @@ print_r(json_decode((string) $response->getBody(), true));
 | trade_type {data-required} | string | 交易类型<br/>`JSAPI` \| `NATIVE` \| `APP` \| `MWEB` \| `MICROPAY` 枚举值之一
 | bank_type {data-required} | string | 付款银行
 | success_time {data-required} | string | 支付完成时间
-| trade_state {data-required} | string | 交易状态
+| trade_state {data-required} | string | 交易状态<br/>`SUCCESS` \| `REFUND` \| `NOTPAY` \| `CLOSED` \| `PAYERROR` \| `USERPAYING` 枚举值之一
 | trade_state_desc {data-required} | string | 交易状态描述
+| merchant_category_code {data-required} | string | MCC码
 | payer {data-required} | object {data-tooltip="对应PHP的array"} | 支付者
 | openid {data-indent=1} | string | 用户标识
 | sp_openid {data-indent=1} | string | 机构用户标识
@@ -123,6 +124,9 @@ print_r(json_decode((string) $response->getBody(), true));
 | exchange_rate {data-indent=1} | object {data-tooltip="对应PHP的array"} | 汇率信息
 | type {data-indent=2} | string | 汇率类型<br/>`SETTLEMENT_RATE` 枚举值
 | rate {data-indent=2} | integer | 汇率值
+| scene_info | object {data-tooltip="对应PHP的array"} | 场景信息
+| device_id {data-indent=1} | string | 商户端设备
+| device_ip {data-indent=1} | string | 商户端设备IP
 | promotion_detail | object[] {data-tooltip="对应PHP的array"} | 优惠功能
 | promotion_id {data-required data-indent=1} | string | 券ID
 | name {data-indent=1} | string | 优惠名称

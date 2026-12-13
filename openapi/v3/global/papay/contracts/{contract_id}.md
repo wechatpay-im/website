@@ -15,9 +15,7 @@ description: 查询签约关系接口提供单笔签约关系查询， 查询方
 | appid {data-indent=1} | string | 机构APPID
 | sub_mchid {data-indent=1} | string | 子商户号
 | sp_appid {data-indent=1} | string | 机构appid
-| sp_mchid {data-indent=1} | string | 机构商户号
 | sub_appid {data-indent=1} | string | 子商户应用ID
-| plan_id {data-indent=1} | integer | 模板ID
 
 {.im-table #request}
 
@@ -31,9 +29,7 @@ $instance->v3->global->papay->contracts->_contract_id_->getAsync([
     'appid'     => 'wxd678efh567hg6787',
     'sub_mchid' => '1230000109',
     'sp_appid'  => 'wx8888888888888888',
-    'sp_mchid'  => '3200000001',
     'sub_appid' => 'wxcbda96de0b165484',
-    'plan_id'   => 123,
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -50,9 +46,7 @@ $instance->chain('v3/global/papay/contracts/{contract_id}')->getAsync([
     'appid'     => 'wxd678efh567hg6787',
     'sub_mchid' => '1230000109',
     'sp_appid'  => 'wx8888888888888888',
-    'sp_mchid'  => '3200000001',
     'sub_appid' => 'wxcbda96de0b165484',
-    'plan_id'   => 123,
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -69,9 +63,7 @@ $instance['v3/global/papay/contracts/{contract_id}']->getAsync([
     'appid'     => 'wxd678efh567hg6787',
     'sub_mchid' => '1230000109',
     'sp_appid'  => 'wx8888888888888888',
-    'sp_mchid'  => '3200000001',
     'sub_appid' => 'wxcbda96de0b165484',
-    'plan_id'   => 123,
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -88,9 +80,7 @@ $response = $instance->v3->global->papay->contracts->_contract_id_->get([
     'appid'     => 'wxd678efh567hg6787',
     'sub_mchid' => '1230000109',
     'sp_appid'  => 'wx8888888888888888',
-    'sp_mchid'  => '3200000001',
     'sub_appid' => 'wxcbda96de0b165484',
-    'plan_id'   => 123,
   ],
 ]);
 print_r(json_decode((string) $response->getBody(), true));
@@ -104,9 +94,7 @@ $response = $instance->chain('v3/global/papay/contracts/{contract_id}')->get([
     'appid'     => 'wxd678efh567hg6787',
     'sub_mchid' => '1230000109',
     'sp_appid'  => 'wx8888888888888888',
-    'sp_mchid'  => '3200000001',
     'sub_appid' => 'wxcbda96de0b165484',
-    'plan_id'   => 123,
   ],
 ]);
 print_r(json_decode((string) $response->getBody(), true));
@@ -120,9 +108,7 @@ $response = $instance['v3/global/papay/contracts/{contract_id}']->get([
     'appid'     => 'wxd678efh567hg6787',
     'sub_mchid' => '1230000109',
     'sp_appid'  => 'wx8888888888888888',
-    'sp_mchid'  => '3200000001',
     'sub_appid' => 'wxcbda96de0b165484',
-    'plan_id'   => 123,
   ],
 ]);
 print_r(json_decode((string) $response->getBody(), true));
@@ -142,10 +128,10 @@ print_r(json_decode((string) $response->getBody(), true));
 | plan_id | integer | 模板ID
 | out_contract_code | string | 商户侧签约协议号
 | user_display_name | string | 用户账户展示名称
-| state | string | 协议状态
+| state | string | 协议状态<br/>`NOTSIGN` \| `SIGNING` \| `SIGNED` \| `TERMINATING` \| `TERMINATED` \| `DELETE` \| `SIGNFAIL` 枚举值之一
 | signed_time | string | 协议签署时间
 | terminated_time | string | 协议签署时间
-| termination_mode | string | 协议解约方式
+| termination_mode | string | 协议解约方式<br/>`USER` \| `MERCHANT` \| `PLATFORM` 枚举值之一
 | termination_note | string | 解约备注
 | openid | string | 商户appid下的用户标识
 

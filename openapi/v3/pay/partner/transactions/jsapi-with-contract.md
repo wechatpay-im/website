@@ -450,4 +450,4 @@ print_r(json_decode((string) $response->getBody(), true));
 
 {.im-table #response}
 
-参阅 [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012688481) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012526951) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4017019937)
+参阅 [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012526951) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012688481) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4017019937)

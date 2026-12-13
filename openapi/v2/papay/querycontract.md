@@ -147,4 +147,4 @@ print_r(\WeChatPay\Transformer::toArray((string) $response->getBody()));
 
 {.im-table #response}
 
-参阅 [官方文档](https://pay.weixin.qq.com/doc/v2/merchant/4011987640)
+参阅 [官方文档](https://pay.weixin.qq.com/doc/v2/merchant/4011984758) [官方文档](https://pay.weixin.qq.com/doc/v2/merchant/4011987640)

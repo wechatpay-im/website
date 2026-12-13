@@ -11,7 +11,7 @@ description: 商户可以通过该接口发起撤销订单。
 | --- | --- | ---
 | base_uri | string | 声明接入点`https://apihk.mch.weixin.qq.com/`(香港接入)
 | out_trade_no {data-required} | string | 商户订单号
-| query {data-required} | object {data-tooltip="对应PHP的array"} | 声明请求的查询参数
+| json {data-required} | object {data-tooltip="对应PHP的array"} | 声明请求的`JSON`数据结构
 | sub_mchid {data-required data-indent=1} | string | 子商户号
 
 {.im-table #request}
@@ -22,8 +22,8 @@ description: 商户可以通过该接口发起撤销订单。
 $instance->v3->global->papay->transactions->outTradeNo->_out_trade_no_->reverse->postAsync([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
   'out_trade_no' => '1217752501201407033233368018',
-  'query' => [
-    'sub_mchid' => '1900000109',
+  'json' => [
+    'sub_mchid' => '10000097',
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -36,8 +36,8 @@ $instance->v3->global->papay->transactions->outTradeNo->_out_trade_no_->reverse-
 $instance->chain('v3/global/papay/transactions/out-trade-no/{out_trade_no}/reverse')->postAsync([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
   'out_trade_no' => '1217752501201407033233368018',
-  'query' => [
-    'sub_mchid' => '1900000109',
+  'json' => [
+    'sub_mchid' => '10000097',
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -50,8 +50,8 @@ $instance->chain('v3/global/papay/transactions/out-trade-no/{out_trade_no}/rever
 $instance['v3/global/papay/transactions/out-trade-no/{out_trade_no}/reverse']->postAsync([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
   'out_trade_no' => '1217752501201407033233368018',
-  'query' => [
-    'sub_mchid' => '1900000109',
+  'json' => [
+    'sub_mchid' => '10000097',
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -64,8 +64,8 @@ $instance['v3/global/papay/transactions/out-trade-no/{out_trade_no}/reverse']->p
 $response = $instance->v3->global->papay->transactions->outTradeNo->_out_trade_no_->reverse->post([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
   'out_trade_no' => '1217752501201407033233368018',
-  'query' => [
-    'sub_mchid' => '1900000109',
+  'json' => [
+    'sub_mchid' => '10000097',
   ],
 ]);
 print_r($response->getStatusCode() === 204);
@@ -75,8 +75,8 @@ print_r($response->getStatusCode() === 204);
 $response = $instance->chain('v3/global/papay/transactions/out-trade-no/{out_trade_no}/reverse')->post([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
   'out_trade_no' => '1217752501201407033233368018',
-  'query' => [
-    'sub_mchid' => '1900000109',
+  'json' => [
+    'sub_mchid' => '10000097',
   ],
 ]);
 print_r($response->getStatusCode() === 204);
@@ -86,8 +86,8 @@ print_r($response->getStatusCode() === 204);
 $response = $instance['v3/global/papay/transactions/out-trade-no/{out_trade_no}/reverse']->post([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
   'out_trade_no' => '1217752501201407033233368018',
-  'query' => [
-    'sub_mchid' => '1900000109',
+  'json' => [
+    'sub_mchid' => '10000097',
   ],
 ]);
 print_r($response->getStatusCode() === 204);

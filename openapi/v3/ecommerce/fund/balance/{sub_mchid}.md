@@ -97,4 +97,4 @@ print_r(json_decode((string) $response->getBody(), true));
 
 {.im-table #response}
 
-参阅 [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012476690) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012719894) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012720892) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012713134)
+参阅 [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012476690) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012713134) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012719894) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012720892)
