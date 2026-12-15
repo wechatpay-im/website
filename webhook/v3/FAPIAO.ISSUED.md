@@ -42,7 +42,7 @@ description: 发票开具成功后，微信后台会把相关确认结果和订�
 | fapiao_apply_id {data-required data-indent=3} | string | 开票时指定的发票申请单号
 | fapiao_information {data-required data-indent=3} | object[] {data-tooltip="对应PHP的Array"} | 发票申请单下关联的所有发票信息
 | fapiao_id {data-required data-indent=4} | string | 商户发票单号，唯一标识一张发票
-| fapiao_status {data-required data-indent=4} | string | 发票状态<br/>`ISSUE_ACCEPTED` \| `ISSUED` \| `REVERSE_ACCEPTED` \| `REVERSED` 枚举值之一
+| fapiao_status {data-required data-indent=4} | string | 发票状态<br/>`ISSUE_ACCEPTED` \| `ISSUED` \| `ISSUE_FAILED` \| `REVERSE_ACCEPTED` \| `REVERSED` \| `REVERSE_FAILED` 枚举值之一
 | card_status {data-required data-indent=4} | string | 发票状态<br/>`INSERT_ACCEPTED` \| `INSERTED` \| `DISCARD_ACCEPTED` \| `DISCARDED` 枚举值之一
 
 {.im-table #request}
