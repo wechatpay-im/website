@@ -368,3 +368,8 @@ td[data-required]::before {
   visibility: visible;
   opacity: 1;
 }
+
+.VPLocalSearchBox .backdrop {
+  -webkit-backdrop-filter:blur(2px);
+  backdrop-filter:blur(2px);
+}

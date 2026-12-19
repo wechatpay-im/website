@@ -624,6 +624,18 @@ function openapiSidebar() {
               ['通过商户协议号查询协议', '/openapi/v3/password-exempt-contract/contracts/service-id/{service_id}/out-contract-code/{out_contract_code}'],
               ['通过商户协议号解约协议', '/openapi/v3/password-exempt-contract/contracts/service-id/{service_id}/out-contract-code/{out_contract_code}/terminate'],
             ].map(transArrayItem),
+            {
+              text: '高速公路「手机+」',
+              collapsed: true,
+              items: [
+                ['预签约', '/openapi/v3/mobileplus/contract/presign'],
+                ['解约', '/openapi/v3/mobileplus/contract/terminatecontract'],
+                ['查询签约信息(商户签约号)', '/openapi/v3/mobileplus/contract/querycontractbyoutcontractno'],
+                ['查询签约信息(签约协议号)', '/openapi/v3/mobileplus/contract/querycontractbycontractno'],
+                ['创建代扣订单', '/openapi/v3/mobileplus/orders'],
+                ['查询订单详情', '/openapi/v3/mobileplus/orders/out-trade-no/{out_trade_no}'],
+              ].map(transArrayItem),
+            },
           ],
         },
         {
@@ -2998,6 +3010,13 @@ function webhookSidebar() {
             collapsed: true,
             items: [
               ['签约状态变化通知', '/webhook/v3/VEHICLE.USER_STATE_CHANGE'],
+            ].map(transArrayItem),
+          }).concat({
+            text: '高速公路「手机+」',
+            collapsed: true,
+            items: [
+              ['签约成功通知', '/webhook/v3/HIGHWAY_MOBILE_PLUS.SIGN'],
+              ['解约成功通知', '/webhook/v3/HIGHWAY_MOBILE_PLUS.TERMINATE'],
             ].map(transArrayItem),
           }),
         },

@@ -121,6 +121,12 @@ next:
 | [支付后场景预签约](/openapi/v3/password-exempt-contract/contracts/normal/pre-entrust-sign/pay-redirect-sign) | [支付后场景预签约](/openapi/v3/password-exempt-contract/contracts/service-provider/pre-entrust-sign/pay-redirect-sign)
 | [通过商户协议号查询协议](/openapi/v3/password-exempt-contract/contracts/service-id/{service_id}/out-contract-code/{out_contract_code}) {colspan=2}
 | [通过商户协议号解约协议](/openapi/v3/password-exempt-contract/contracts/service-id/{service_id}/out-contract-code/{out_contract_code}/terminate) {colspan=2}
+| 免密支付<br>高速公路「手机+」 {data-protocol=v3 rowspan=6} | [预签约](/openapi/v3/mobileplus/contract/presign) {colspan=2}
+| [解约](/openapi/v3/mobileplus/contract/terminatecontract) {colspan=2}
+| [查询签约信息(商户签约号)](/openapi/v3/mobileplus/contract/querycontractbyoutcontractno) {colspan=2}
+| [查询签约信息(签约协议号)](/openapi/v3/mobileplus/contract/querycontractbycontractno) {colspan=2}
+| [创建代扣订单](/openapi/v3/mobileplus/orders) {colspan=2}
+| [查询订单详情](/openapi/v3/mobileplus/orders/out-trade-no/{out_trade_no}) {colspan=2}
 | 分账 {data-protocol=v3 rowspan=10} | | [查询最大分账比例](/openapi/v3/profitsharing/merchant-configs/{sub_mchid})
 | | [添加分账接收方](/openapi/v3/profitsharing/receivers/add)
 | | [删除分账接收方](/openapi/v3/profitsharing/receivers/delete)
