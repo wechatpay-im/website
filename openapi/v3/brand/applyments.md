@@ -52,6 +52,7 @@ description: 服务商（银行、支付机构、电商平台不可用）使用�
 | license_list {data-indent=3} | string[] | Logo商标许可使用授权书列表
 | no_trademark_addition_prove {data-indent=2} | string | 无商标额外证明材料
 | no_trademark_addition_prove_list {data-indent=2} | string[] | 无商标额外证明材料列表
+| sub_mchid {data-indent=1} | string | 子商户号
 | headers {data-required} | object {data-tooltip="对应PHP的array"} | 声明请求的头参数
 | Wechatpay-Serial {data-required data-indent=1} | string | 微信支付公钥ID/平台证书序列号
 
@@ -110,6 +111,7 @@ $instance->v3->brand->applyments->postAsync([
       'no_trademark_addition_prove'             => 'jTpGmxUX3FBWVQ5NJTZvvDujqhThn4ReFxikqJ5YW6zFQ',
       'no_trademark_addition_prove_list'        => ['jTpGmxUX3FBWVQ5NJTZvvDujqhThn4Re'],
     ],
+    'sub_mchid'        => 'example_sub_mchid',
   ],
   'headers' => [
     'Wechatpay-Serial' => 'PUB_KEY_ID_0114232134912410000000000000',
@@ -172,6 +174,7 @@ $instance->chain('v3/brand/applyments')->postAsync([
       'no_trademark_addition_prove'             => 'jTpGmxUX3FBWVQ5NJTZvvDujqhThn4ReFxikqJ5YW6zFQ',
       'no_trademark_addition_prove_list'        => ['jTpGmxUX3FBWVQ5NJTZvvDujqhThn4Re'],
     ],
+    'sub_mchid'        => 'example_sub_mchid',
   ],
   'headers' => [
     'Wechatpay-Serial' => 'PUB_KEY_ID_0114232134912410000000000000',
@@ -234,6 +237,7 @@ $instance['v3/brand/applyments']->postAsync([
       'no_trademark_addition_prove'             => 'jTpGmxUX3FBWVQ5NJTZvvDujqhThn4ReFxikqJ5YW6zFQ',
       'no_trademark_addition_prove_list'        => ['jTpGmxUX3FBWVQ5NJTZvvDujqhThn4Re'],
     ],
+    'sub_mchid'        => 'example_sub_mchid',
   ],
   'headers' => [
     'Wechatpay-Serial' => 'PUB_KEY_ID_0114232134912410000000000000',
@@ -296,6 +300,7 @@ $response = $instance->v3->brand->applyments->post([
       'no_trademark_addition_prove'             => 'jTpGmxUX3FBWVQ5NJTZvvDujqhThn4ReFxikqJ5YW6zFQ',
       'no_trademark_addition_prove_list'        => ['jTpGmxUX3FBWVQ5NJTZvvDujqhThn4Re'],
     ],
+    'sub_mchid'        => 'example_sub_mchid',
   ],
   'headers' => [
     'Wechatpay-Serial' => 'PUB_KEY_ID_0114232134912410000000000000',
@@ -355,6 +360,7 @@ $response = $instance->chain('v3/brand/applyments')->post([
       'no_trademark_addition_prove'             => 'jTpGmxUX3FBWVQ5NJTZvvDujqhThn4ReFxikqJ5YW6zFQ',
       'no_trademark_addition_prove_list'        => ['jTpGmxUX3FBWVQ5NJTZvvDujqhThn4Re'],
     ],
+    'sub_mchid'        => 'example_sub_mchid',
   ],
   'headers' => [
     'Wechatpay-Serial' => 'PUB_KEY_ID_0114232134912410000000000000',
@@ -414,6 +420,7 @@ $response = $instance['v3/brand/applyments']->post([
       'no_trademark_addition_prove'             => 'jTpGmxUX3FBWVQ5NJTZvvDujqhThn4ReFxikqJ5YW6zFQ',
       'no_trademark_addition_prove_list'        => ['jTpGmxUX3FBWVQ5NJTZvvDujqhThn4Re'],
     ],
+    'sub_mchid'        => 'example_sub_mchid',
   ],
   'headers' => [
     'Wechatpay-Serial' => 'PUB_KEY_ID_0114232134912410000000000000',

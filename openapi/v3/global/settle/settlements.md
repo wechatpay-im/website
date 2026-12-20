@@ -134,8 +134,6 @@ print_r(json_decode((string) $response->getBody(), true));
 | settled {data-required data-indent=2} | integer | 已结算金额
 | unsettle {data-required data-indent=2} | integer | 未结算金额
 | currency {data-required data-indent=2} | string | 结算币种
-| pay {data-required data-indent=2} | integer | 支付金额
-| refund {data-required data-indent=2} | integer | 退款金额
 | net {data-required data-indent=2} | integer | 支付净额
 | fee {data-required data-indent=2} | integer | 手续费金额
 | wallet_region {data-indent=1} | string | 钱包主体<br/>`CHINA_MAINLAND` \| `CHINA_HONGKONG` 枚举值之一

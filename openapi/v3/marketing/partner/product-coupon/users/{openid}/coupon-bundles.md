@@ -19,8 +19,6 @@ description: 服务商可以通过本接口向用户发放指定商品券批次�
 | attach {data-indent=1} | string | 自定义附加信息
 | coupon_tag_info {data-indent=1} | object {data-tooltip="对应PHP的array"} | 用户商品券标签信息
 | coupon_tag_list {data-indent=2} | string[] | 用户商品券标签列表<br/>`MEMBER` \| `MEMBER_ACTIVITY` 枚举值之一
-| member_tag_info {data-indent=2} | object {data-tooltip="对应PHP的array"} | 会员标签信息
-| member_card_id {data-required data-indent=3} | string | 会员卡模板ID
 
 {.im-table #request}
 
@@ -38,9 +36,6 @@ $instance->v3->marketing->partner->productCoupon->users->_openid_->couponBundles
     'attach'            => 'example_attach',
     'coupon_tag_info'   => [
       'coupon_tag_list' => ['MEMBER'],
-      'member_tag_info' => [
-        'member_card_id' => '',
-      ],
     ],
   ],
 ])
@@ -62,9 +57,6 @@ $instance->chain('v3/marketing/partner/product-coupon/users/{openid}/coupon-bund
     'attach'            => 'example_attach',
     'coupon_tag_info'   => [
       'coupon_tag_list' => ['MEMBER'],
-      'member_tag_info' => [
-        'member_card_id' => '',
-      ],
     ],
   ],
 ])
@@ -86,9 +78,6 @@ $instance['v3/marketing/partner/product-coupon/users/{openid}/coupon-bundles']->
     'attach'            => 'example_attach',
     'coupon_tag_info'   => [
       'coupon_tag_list' => ['MEMBER'],
-      'member_tag_info' => [
-        'member_card_id' => '',
-      ],
     ],
   ],
 ])
@@ -110,9 +99,6 @@ $response = $instance->v3->marketing->partner->productCoupon->users->_openid_->c
     'attach'            => 'example_attach',
     'coupon_tag_info'   => [
       'coupon_tag_list' => ['MEMBER'],
-      'member_tag_info' => [
-        'member_card_id' => '',
-      ],
     ],
   ],
 ]);
@@ -131,9 +117,6 @@ $response = $instance->chain('v3/marketing/partner/product-coupon/users/{openid}
     'attach'            => 'example_attach',
     'coupon_tag_info'   => [
       'coupon_tag_list' => ['MEMBER'],
-      'member_tag_info' => [
-        'member_card_id' => '',
-      ],
     ],
   ],
 ]);
@@ -152,9 +135,6 @@ $response = $instance['v3/marketing/partner/product-coupon/users/{openid}/coupon
     'attach'            => 'example_attach',
     'coupon_tag_info'   => [
       'coupon_tag_list' => ['MEMBER'],
-      'member_tag_info' => [
-        'member_card_id' => '',
-      ],
     ],
   ],
 ]);
@@ -316,8 +296,6 @@ print_r(json_decode((string) $response->getBody(), true));
 | channel_custom_info {data-indent=1} | string | 渠道自定义信息
 | coupon_tag_info {data-indent=1} | object {data-tooltip="对应PHP的array"} | 用户商品券标签信息
 | coupon_tag_list {data-indent=2} | string[] | 用户商品券标签列表<br/>`MEMBER` \| `MEMBER_ACTIVITY` 枚举值之一
-| member_tag_info {data-indent=2} | object {data-tooltip="对应PHP的array"} | 会员标签信息
-| member_card_id {data-required data-indent=3} | string | 会员卡模板ID
 | brand_id {data-required data-indent=1} | string | 品牌ID
 
 {.im-table #response}

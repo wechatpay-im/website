@@ -123,7 +123,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | trade_type {data-required} | string | 交易类型<br/>`JSAPI` \| `NATIVE` \| `APP` \| `MWEB` \| `MICROPAY` 枚举值之一
 | bank_type {data-required} | string | 付款银行
 | success_time {data-required} | string | 支付完成时间
-| trade_state {data-required} | string | 交易状态
+| trade_state {data-required} | string | 交易状态<br/>`SUCCESS` \| `REFUND` \| `NOTPAY` \| `CLOSED` \| `REVOKED` \| `USERPAYING` \| `PAYERROR` 枚举值之一
 | trade_state_desc {data-required} | string | 交易状态描述
 | payer {data-required} | object {data-tooltip="对应PHP的array"} | 支付者
 | openid {data-indent=1} | string | 用户标识

@@ -117,7 +117,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | out_trade_no {data-required} | string | 商户原交易订单号
 | channel | string | 退款渠道<br/>`ORIGINAL` \| `BALANCE` \| `OTHER_BALANCE` \| `OTHER_BANKCARD` 枚举值之一
 | recv_account | string | 退款入账账户
-| fund_source | string | 退款资金来源<br/>`REFUND_SOURCE_UNSETTLED_FUNDS` \| `REFUND_SOURCE_REchARGE_FUNDS` 枚举值之一
+| fund_source | string | 退款资金来源<br/>`REFUND_SOURCE_UNSETTLED_FUNDS` \| `REFUND_SOURCE_RECHARGE_FUNDS` 枚举值之一
 | success_time | string | 退款成功时间
 | create_time {data-required} | string | 退款创建时间
 | status {data-required} | string | 退款状态<br/>`SUCCESS` \| `REFUNDCLOSE` \| `PROCESSING` \| `ABNORMAL` 枚举值之一
@@ -129,6 +129,11 @@ print_r(json_decode((string) $response->getBody(), true));
 | exchange_rate {data-required data-indent=1} | object {data-tooltip="对应PHP的array"} | 汇率
 | type {data-indent=2} | string | 汇率类型<br/>`USERPAYMENT_RATE` \| `SETTLEMENT_RATE` 枚举值之一
 | rate {data-indent=2} | integer | 汇率值
+| settlement_refund {data-required data-indent=1} | integer | 结算币种退款金额
+| settlement_currency {data-required data-indent=1} | string | 结算币种
+| from {data-indent=1} | object[] {data-tooltip="对应PHP的array"} | 退款出资来源及金额
+| fund_source {data-required data-indent=2} | string | 出资来源<br/>`FUNDS_REFUNDABLE_BALANCE` \| `ORDER_REFUNDABLE_BALANCE` 枚举值之一
+| amount {data-required data-indent=2} | integer | 出资金额
 | detail | object {data-tooltip="对应PHP的array"} | 优惠退款详情
 | promotion_id {data-required data-indent=1} | string | 券ID
 | scope {data-indent=1} | string | 优惠范围<br/>`GLOBAL` \| `SINGLE` 枚举值之一

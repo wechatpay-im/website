@@ -151,12 +151,13 @@ print_r(json_decode((string) $response->getBody(), true));
 | 请求参数 | 类型 {.type} | 描述 {.desc}
 | --- | --- | ---
 | base_uri | string | 声明接入点`https://apihk.mch.weixin.qq.com/`(香港接入)
+| sub_mchid {data-required} | string | 子商户号
 | json {data-required} | object {data-tooltip="对应PHP的array"} | 声明请求的`JSON`数据结构
 | sp_appid {data-required data-indent=1} | string | 机构appid
 | sp_mchid {data-required data-indent=1} | string | 机构商户号
 | name {data-required data-indent=1} | string | 子商户全称
-| sub_mchid {data-required data-indent=1} | string | 子商户号
 | shortname {data-required data-indent=1} | string | 子商户简称
+| merchant_introduction {data-indent=1} | string | 主营业务
 | office_phone {data-required data-indent=1} | string | 公司电话
 | contact {data-required data-indent=1} | object {data-tooltip="对应PHP的array"} | 联系人信息
 | name {data-required data-indent=2} | string {data-tooltip=微信支付公钥/平台证书加密后的BASE64字符串 data-encrypted=by-rsa-pubkey} | 联系人名称
@@ -199,12 +200,13 @@ print_r(json_decode((string) $response->getBody(), true));
 ```php [异步纯链式]
 $instance->v3->global->merchants->_sub_mchid_->patchAsync([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
+  'sub_mchid' => '20000100',
   'json' => [
     'sp_appid'                        => 'wx8888888888888888',
     'sp_mchid'                        => '3200000001',
     'name'                            => 'Merchant name',
-    'sub_mchid'                       => '示例值: 20000100',
     'shortname'                       => 'Merchant shortname',
+    'merchant_introduction'           => 'Our company specializes in developing and selling computer software.',
     'office_phone'                    => '075586010000',
     'contact'                         => [
       'name'  => '李先生',
@@ -256,12 +258,13 @@ $instance->v3->global->merchants->_sub_mchid_->patchAsync([
 ```php [异步声明式]
 $instance->chain('v3/global/merchants/{sub_mchid}')->patchAsync([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
+  'sub_mchid' => '20000100',
   'json' => [
     'sp_appid'                        => 'wx8888888888888888',
     'sp_mchid'                        => '3200000001',
     'name'                            => 'Merchant name',
-    'sub_mchid'                       => '示例值: 20000100',
     'shortname'                       => 'Merchant shortname',
+    'merchant_introduction'           => 'Our company specializes in developing and selling computer software.',
     'office_phone'                    => '075586010000',
     'contact'                         => [
       'name'  => '李先生',
@@ -313,12 +316,13 @@ $instance->chain('v3/global/merchants/{sub_mchid}')->patchAsync([
 ```php [异步属性式]
 $instance['v3/global/merchants/{sub_mchid}']->patchAsync([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
+  'sub_mchid' => '20000100',
   'json' => [
     'sp_appid'                        => 'wx8888888888888888',
     'sp_mchid'                        => '3200000001',
     'name'                            => 'Merchant name',
-    'sub_mchid'                       => '示例值: 20000100',
     'shortname'                       => 'Merchant shortname',
+    'merchant_introduction'           => 'Our company specializes in developing and selling computer software.',
     'office_phone'                    => '075586010000',
     'contact'                         => [
       'name'  => '李先生',
@@ -370,12 +374,13 @@ $instance['v3/global/merchants/{sub_mchid}']->patchAsync([
 ```php [同步纯链式]
 $response = $instance->v3->global->merchants->_sub_mchid_->patch([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
+  'sub_mchid' => '20000100',
   'json' => [
     'sp_appid'                        => 'wx8888888888888888',
     'sp_mchid'                        => '3200000001',
     'name'                            => 'Merchant name',
-    'sub_mchid'                       => '示例值: 20000100',
     'shortname'                       => 'Merchant shortname',
+    'merchant_introduction'           => 'Our company specializes in developing and selling computer software.',
     'office_phone'                    => '075586010000',
     'contact'                         => [
       'name'  => '李先生',
@@ -424,12 +429,13 @@ print_r(json_decode((string) $response->getBody(), true));
 ```php [同步声明式]
 $response = $instance->chain('v3/global/merchants/{sub_mchid}')->patch([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
+  'sub_mchid' => '20000100',
   'json' => [
     'sp_appid'                        => 'wx8888888888888888',
     'sp_mchid'                        => '3200000001',
     'name'                            => 'Merchant name',
-    'sub_mchid'                       => '示例值: 20000100',
     'shortname'                       => 'Merchant shortname',
+    'merchant_introduction'           => 'Our company specializes in developing and selling computer software.',
     'office_phone'                    => '075586010000',
     'contact'                         => [
       'name'  => '李先生',
@@ -478,12 +484,13 @@ print_r(json_decode((string) $response->getBody(), true));
 ```php [同步属性式]
 $response = $instance['v3/global/merchants/{sub_mchid}']->patch([
   'base_uri' => 'https://apihk.mch.weixin.qq.com/', // 接入点(香港接入)
+  'sub_mchid' => '20000100',
   'json' => [
     'sp_appid'                        => 'wx8888888888888888',
     'sp_mchid'                        => '3200000001',
     'name'                            => 'Merchant name',
-    'sub_mchid'                       => '示例值: 20000100',
     'shortname'                       => 'Merchant shortname',
+    'merchant_introduction'           => 'Our company specializes in developing and selling computer software.',
     'office_phone'                    => '075586010000',
     'contact'                         => [
       'name'  => '李先生',

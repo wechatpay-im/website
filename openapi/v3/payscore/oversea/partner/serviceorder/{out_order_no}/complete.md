@@ -37,6 +37,7 @@ description: 完结微信支付分订单。用户使用服务完成后，商户�
 | profit_sharing {data-indent=1} | boolean | 微信支付服务分账标记
 | complete_time {data-indent=1} | string | 完结服务时间
 | goods_tag {data-indent=1} | string | 订单优惠标记
+| appid {data-required data-indent=1} | string | 公众号ID
 
 {.im-table #request}
 
@@ -76,6 +77,7 @@ $instance->v3->payscore->oversea->partner->serviceorder->_out_order_no_->complet
     'profit_sharing' => true,
     'complete_time'  => '2019-11-11T16:24:05+08:00',
     'goods_tag'      => 'goods_tag',
+    'appid'          => 'wxd678efh567hg6787',
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -118,6 +120,7 @@ $instance->chain('v3/payscore/oversea/partner/serviceorder/{out_order_no}/comple
     'profit_sharing' => true,
     'complete_time'  => '2019-11-11T16:24:05+08:00',
     'goods_tag'      => 'goods_tag',
+    'appid'          => 'wxd678efh567hg6787',
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -160,6 +163,7 @@ $instance['v3/payscore/oversea/partner/serviceorder/{out_order_no}/complete']->p
     'profit_sharing' => true,
     'complete_time'  => '2019-11-11T16:24:05+08:00',
     'goods_tag'      => 'goods_tag',
+    'appid'          => 'wxd678efh567hg6787',
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -202,6 +206,7 @@ $response = $instance->v3->payscore->oversea->partner->serviceorder->_out_order_
     'profit_sharing' => true,
     'complete_time'  => '2019-11-11T16:24:05+08:00',
     'goods_tag'      => 'goods_tag',
+    'appid'          => 'wxd678efh567hg6787',
   ],
 ]);
 print_r($response->getStatusCode() === 204);
@@ -241,6 +246,7 @@ $response = $instance->chain('v3/payscore/oversea/partner/serviceorder/{out_orde
     'profit_sharing' => true,
     'complete_time'  => '2019-11-11T16:24:05+08:00',
     'goods_tag'      => 'goods_tag',
+    'appid'          => 'wxd678efh567hg6787',
   ],
 ]);
 print_r($response->getStatusCode() === 204);
@@ -280,6 +286,7 @@ $response = $instance['v3/payscore/oversea/partner/serviceorder/{out_order_no}/c
     'profit_sharing' => true,
     'complete_time'  => '2019-11-11T16:24:05+08:00',
     'goods_tag'      => 'goods_tag',
+    'appid'          => 'wxd678efh567hg6787',
   ],
 ]);
 print_r($response->getStatusCode() === 204);

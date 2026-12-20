@@ -12,8 +12,9 @@ description: 获取微信分付曝光建议
 | json {data-required} | object {data-tooltip="对应PHP的array"} | 声明请求的`JSON`数据结构
 | mchid {data-required data-indent=1} | string | 直连商户号
 | appid {data-required data-indent=1} | string | 应用AppID
-| user_id_type {data-required data-indent=1} | string | 用户ID的类型<br/>`UNKNOWN_USER_ID_TYPE` \| `OPENID` \| `SP_OPENID` \| `SUB_OPENID` 枚举值之一
+| user_id_type {data-required data-indent=1} | string | 用户ID的类型<br/>`UNKNOWN_USER_ID_TYPE` \| `OPENID` \| `SP_OPENID` \| `SUB_OPENID` \| `OAID` 枚举值之一
 | openid {data-indent=1} | string | 用户标识
+| oaid {data-indent=1} | string | 开放匿名设备标识符
 
 {.im-table #request}
 
@@ -26,6 +27,7 @@ $instance->v3->pay->instal->exposure->postAsync([
     'appid'        => 'wxd678efh567hg6787',
     'user_id_type' => 'OPENID',
     'openid'       => '123456789',
+    'oaid'         => '6d9a1f63-2b24-4a0f-9d8c-1e5f7a2b3c4d',
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -41,6 +43,7 @@ $instance->chain('v3/pay/instal/exposure')->postAsync([
     'appid'        => 'wxd678efh567hg6787',
     'user_id_type' => 'OPENID',
     'openid'       => '123456789',
+    'oaid'         => '6d9a1f63-2b24-4a0f-9d8c-1e5f7a2b3c4d',
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -56,6 +59,7 @@ $instance['v3/pay/instal/exposure']->postAsync([
     'appid'        => 'wxd678efh567hg6787',
     'user_id_type' => 'OPENID',
     'openid'       => '123456789',
+    'oaid'         => '6d9a1f63-2b24-4a0f-9d8c-1e5f7a2b3c4d',
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -71,6 +75,7 @@ $response = $instance->v3->pay->instal->exposure->post([
     'appid'        => 'wxd678efh567hg6787',
     'user_id_type' => 'OPENID',
     'openid'       => '123456789',
+    'oaid'         => '6d9a1f63-2b24-4a0f-9d8c-1e5f7a2b3c4d',
   ],
 ]);
 print_r(json_decode((string) $response->getBody(), true));
@@ -83,6 +88,7 @@ $response = $instance->chain('v3/pay/instal/exposure')->post([
     'appid'        => 'wxd678efh567hg6787',
     'user_id_type' => 'OPENID',
     'openid'       => '123456789',
+    'oaid'         => '6d9a1f63-2b24-4a0f-9d8c-1e5f7a2b3c4d',
   ],
 ]);
 print_r(json_decode((string) $response->getBody(), true));
@@ -95,6 +101,7 @@ $response = $instance['v3/pay/instal/exposure']->post([
     'appid'        => 'wxd678efh567hg6787',
     'user_id_type' => 'OPENID',
     'openid'       => '123456789',
+    'oaid'         => '6d9a1f63-2b24-4a0f-9d8c-1e5f7a2b3c4d',
   ],
 ]);
 print_r(json_decode((string) $response->getBody(), true));

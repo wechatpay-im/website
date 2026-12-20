@@ -24,8 +24,6 @@ description: 当交易发生之后一年内，由于买家或者卖家的原因�
 | amount {data-required data-indent=3} | integer | 出资金额
 | total {data-required data-indent=2} | integer | 原订单金额
 | currency {data-required data-indent=2} | string | 退款币种
-| account {data-indent=2} | string | 出资账户类型
-| amount {data-indent=2} | integer | 出资金额
 | goods_detail {data-indent=1} | object[] {data-tooltip="对应PHP的array"} | 退款商品
 | merchant_goods_id {data-required data-indent=2} | string | 商户侧商品编码
 | wechatpay_goods_id {data-indent=2} | string | 微信侧商品编码
@@ -56,8 +54,6 @@ $instance->v3->refund->domestic->refunds->postAsync([
       ],],
       'total'    => 888,
       'currency' => 'CNY',
-      'account'  => '',
-      'amount'   => 0,
     ],
     'goods_detail'   => [[
       'merchant_goods_id'  => '1217752501201407033233368018',
@@ -93,8 +89,6 @@ $instance->chain('v3/refund/domestic/refunds')->postAsync([
       ],],
       'total'    => 888,
       'currency' => 'CNY',
-      'account'  => '',
-      'amount'   => 0,
     ],
     'goods_detail'   => [[
       'merchant_goods_id'  => '1217752501201407033233368018',
@@ -130,8 +124,6 @@ $instance['v3/refund/domestic/refunds']->postAsync([
       ],],
       'total'    => 888,
       'currency' => 'CNY',
-      'account'  => '',
-      'amount'   => 0,
     ],
     'goods_detail'   => [[
       'merchant_goods_id'  => '1217752501201407033233368018',
@@ -167,8 +159,6 @@ $response = $instance->v3->refund->domestic->refunds->post([
       ],],
       'total'    => 888,
       'currency' => 'CNY',
-      'account'  => '',
-      'amount'   => 0,
     ],
     'goods_detail'   => [[
       'merchant_goods_id'  => '1217752501201407033233368018',
@@ -201,8 +191,6 @@ $response = $instance->chain('v3/refund/domestic/refunds')->post([
       ],],
       'total'    => 888,
       'currency' => 'CNY',
-      'account'  => '',
-      'amount'   => 0,
     ],
     'goods_detail'   => [[
       'merchant_goods_id'  => '1217752501201407033233368018',
@@ -235,8 +223,6 @@ $response = $instance['v3/refund/domestic/refunds']->post([
       ],],
       'total'    => 888,
       'currency' => 'CNY',
-      'account'  => '',
-      'amount'   => 0,
     ],
     'goods_detail'   => [[
       'merchant_goods_id'  => '1217752501201407033233368018',
@@ -278,8 +264,6 @@ print_r(json_decode((string) $response->getBody(), true));
 | discount_refund {data-required data-indent=1} | integer | 优惠退款金额
 | currency {data-required data-indent=1} | string | 退款币种
 | refund_fee {data-indent=1} | number | 手续费退款金额
-| account {data-indent=1} | string | 出资账户类型
-| amount {data-indent=1} | integer | 出资金额
 | promotion_detail | object[] {data-tooltip="对应PHP的array"} | 优惠退款信息
 | promotion_id {data-required data-indent=1} | string | 券ID
 | scope {data-required data-indent=1} | string | 优惠范围<br/>`GLOBAL` \| `SINGLE` 枚举值之一
@@ -293,12 +277,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | unit_price {data-required data-indent=2} | integer | 商品单价
 | refund_amount {data-required data-indent=2} | integer | 商品退款金额
 | refund_quantity {data-required data-indent=2} | integer | 商品退货数量
-| wechatpay_goods_id {data-indent=1} | string | 微信侧商品编码
-| goods_name {data-indent=1} | string | 商品名称
-| unit_price {data-indent=1} | integer | 商品单价
-| refund_quantity {data-indent=1} | integer | 商品退货数量
-| merchant_goods_id {data-indent=1} | string | 商户侧商品编码
 
 {.im-table #response}
 
-参阅 [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012552567) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012556524) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012557131) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012587971) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012647461) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012791862) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012791883) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012791903) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012810597) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4013070371) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4013071036) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4013421148) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4013421249) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4013421340) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4013421410) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012709253) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012739034) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012759673) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012759727) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012760121) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012760207) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012760527) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012760545) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012886219) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4013080238) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4013080625) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4013138987) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4013163605) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4013462113) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4013462183) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4013462256) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4013462579) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4017150848)
+参阅 [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012552567) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012556524) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012557131) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012587971) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012647461) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012791862) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012791883) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012791903) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4012810597) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4013070371) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4013071036) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4013421148) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4013421249) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4013421340) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4013421410) [官方文档](https://pay.weixin.qq.com/doc/v3/merchant/4071039135) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012709253) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012739034) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012759673) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012759727) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012760121) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012760207) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012760527) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012760545) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4012886219) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4013080238) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4013080625) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4013138987) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4013163605) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4013462113) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4013462183) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4013462256) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4013462579) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4017150848) [官方文档](https://pay.weixin.qq.com/doc/v3/partner/4071039590)

@@ -189,6 +189,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | expected_ratio | integer | 分账接收方预计分账比例
 | state | string | 接收方关系状态<br/>`INIT` \| `EFFECTIVE` \| `AUDIT_FAILED` 枚举值之一
 | fail_reason | string | 接收关系添加失败原因<br/>`PARTNERSHIP_NOT_SUPPORTED` \| `DEFAULT_ERROR` 枚举值之一
+| fail_description | string | 添加接收方失败的原因描述
 | application_file_id | string | 增加分账接收方申请函文件ID
 | partnership_file_id | string | 分账方与接收方合作关系证明文件ID
 

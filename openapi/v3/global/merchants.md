@@ -47,7 +47,7 @@ description: 机构提交子商户资料，微信支付系统会为每个子商�
 | number {data-indent=2} | string | 负责人证件号
 | apply_h5_payment {data-indent=1} | boolean | 是否申请H5支付权限
 | h5_payment_apply_info {data-indent=1} | object {data-tooltip="对应PHP的array"} | H5申请资料
-| h5_website_url {data-required data-indent=2} | string | H5经营网址
+| website_url {data-required data-indent=2} | string | H5经营网址
 | domains {data-required data-indent=2} | string[] | 拉起H5支付的域名，不超过5个
 | attach {data-indent=1} | string | 附加信息
 | headers {data-required} | object {data-tooltip="对应PHP的array"} | 声明请求的头参数
@@ -104,8 +104,8 @@ $instance->v3->global->merchants->postAsync([
     ],
     'apply_h5_payment'                => true,
     'h5_payment_apply_info'           => [
-      'h5_website_url' => 'https://qq.com',
-      'domains'        => ['www.qq.com'],
+      'website_url' => 'https://qq.com',
+      'domains'     => ['www.qq.com'],
     ],
     'attach'                          => '555588889999',
   ],
@@ -166,8 +166,8 @@ $instance->chain('v3/global/merchants')->postAsync([
     ],
     'apply_h5_payment'                => true,
     'h5_payment_apply_info'           => [
-      'h5_website_url' => 'https://qq.com',
-      'domains'        => ['www.qq.com'],
+      'website_url' => 'https://qq.com',
+      'domains'     => ['www.qq.com'],
     ],
     'attach'                          => '555588889999',
   ],
@@ -228,8 +228,8 @@ $instance['v3/global/merchants']->postAsync([
     ],
     'apply_h5_payment'                => true,
     'h5_payment_apply_info'           => [
-      'h5_website_url' => 'https://qq.com',
-      'domains'        => ['www.qq.com'],
+      'website_url' => 'https://qq.com',
+      'domains'     => ['www.qq.com'],
     ],
     'attach'                          => '555588889999',
   ],
@@ -290,8 +290,8 @@ $response = $instance->v3->global->merchants->post([
     ],
     'apply_h5_payment'                => true,
     'h5_payment_apply_info'           => [
-      'h5_website_url' => 'https://qq.com',
-      'domains'        => ['www.qq.com'],
+      'website_url' => 'https://qq.com',
+      'domains'     => ['www.qq.com'],
     ],
     'attach'                          => '555588889999',
   ],
@@ -349,8 +349,8 @@ $response = $instance->chain('v3/global/merchants')->post([
     ],
     'apply_h5_payment'                => true,
     'h5_payment_apply_info'           => [
-      'h5_website_url' => 'https://qq.com',
-      'domains'        => ['www.qq.com'],
+      'website_url' => 'https://qq.com',
+      'domains'     => ['www.qq.com'],
     ],
     'attach'                          => '555588889999',
   ],
@@ -408,8 +408,8 @@ $response = $instance['v3/global/merchants']->post([
     ],
     'apply_h5_payment'                => true,
     'h5_payment_apply_info'           => [
-      'h5_website_url' => 'https://qq.com',
-      'domains'        => ['www.qq.com'],
+      'website_url' => 'https://qq.com',
+      'domains'     => ['www.qq.com'],
     ],
     'attach'                          => '555588889999',
   ],

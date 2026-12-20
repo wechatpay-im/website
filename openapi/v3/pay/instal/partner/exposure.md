@@ -15,9 +15,10 @@ description: 获取微信分付曝光建议
 | sub_appid {data-required data-indent=1} | string | 子商户/二级商户应用ID
 | sub_mchid {data-indent=1} | string | 子商户号/二级商户号
 | user_id {data-indent=1} | object {data-tooltip="对应PHP的array"} | 用户ID
-| user_id_type {data-indent=2} | string | 用户ID的类型<br/>`UNKNOWN_USER_ID_TYPE` \| `OPENID` \| `SP_OPENID` \| `SUB_OPENID` 枚举值之一
+| user_id_type {data-indent=2} | string | 用户ID的类型<br/>`UNKNOWN_USER_ID_TYPE` \| `OPENID` \| `SP_OPENID` \| `SUB_OPENID` \| `OAID` 枚举值之一
 | sp_openid {data-indent=2} | string | 用户服务标识
 | sub_openid {data-indent=2} | string | 用户子标识
+| oaid {data-indent=2} | string | 开放匿名设备标识符
 
 {.im-table #request}
 
@@ -34,6 +35,7 @@ $instance->v3->pay->instal->partner->exposure->postAsync([
       'user_id_type' => 'OPENID',
       'sp_openid'    => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
       'sub_openid'   => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
+      'oaid'         => '6d9a1f63-2b24-4a0f-9d8c-1e5f7a2b3c4d',
     ],
   ],
 ])
@@ -54,6 +56,7 @@ $instance->chain('v3/pay/instal/partner/exposure')->postAsync([
       'user_id_type' => 'OPENID',
       'sp_openid'    => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
       'sub_openid'   => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
+      'oaid'         => '6d9a1f63-2b24-4a0f-9d8c-1e5f7a2b3c4d',
     ],
   ],
 ])
@@ -74,6 +77,7 @@ $instance['v3/pay/instal/partner/exposure']->postAsync([
       'user_id_type' => 'OPENID',
       'sp_openid'    => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
       'sub_openid'   => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
+      'oaid'         => '6d9a1f63-2b24-4a0f-9d8c-1e5f7a2b3c4d',
     ],
   ],
 ])
@@ -94,6 +98,7 @@ $response = $instance->v3->pay->instal->partner->exposure->post([
       'user_id_type' => 'OPENID',
       'sp_openid'    => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
       'sub_openid'   => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
+      'oaid'         => '6d9a1f63-2b24-4a0f-9d8c-1e5f7a2b3c4d',
     ],
   ],
 ]);
@@ -111,6 +116,7 @@ $response = $instance->chain('v3/pay/instal/partner/exposure')->post([
       'user_id_type' => 'OPENID',
       'sp_openid'    => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
       'sub_openid'   => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
+      'oaid'         => '6d9a1f63-2b24-4a0f-9d8c-1e5f7a2b3c4d',
     ],
   ],
 ]);
@@ -128,6 +134,7 @@ $response = $instance['v3/pay/instal/partner/exposure']->post([
       'user_id_type' => 'OPENID',
       'sp_openid'    => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
       'sub_openid'   => 'oUpF8uMuAJO_M2pxb1Q9zNjWeS6o',
+      'oaid'         => '6d9a1f63-2b24-4a0f-9d8c-1e5f7a2b3c4d',
     ],
   ],
 ]);

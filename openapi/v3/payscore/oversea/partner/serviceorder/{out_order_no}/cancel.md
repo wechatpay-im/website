@@ -15,6 +15,7 @@ description: 微信支付分订单创建之后，由于某些原因导致订单�
 | service_id {data-required data-indent=1} | string | 服务ID
 | sub_mchid {data-required data-indent=1} | string | 子商户号
 | reason {data-required data-indent=1} | string | 撤销原因
+| appid {data-required data-indent=1} | string | 公众号ID
 
 {.im-table #request}
 
@@ -28,6 +29,7 @@ $instance->v3->payscore->oversea->partner->serviceorder->_out_order_no_->cancel-
     'service_id' => '2002000000000558128851361561536',
     'sub_mchid'  => '1900000109',
     'reason'     => '用户投诉',
+    'appid'      => 'wxd678efh567hg6787',
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -44,6 +46,7 @@ $instance->chain('v3/payscore/oversea/partner/serviceorder/{out_order_no}/cancel
     'service_id' => '2002000000000558128851361561536',
     'sub_mchid'  => '1900000109',
     'reason'     => '用户投诉',
+    'appid'      => 'wxd678efh567hg6787',
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -60,6 +63,7 @@ $instance['v3/payscore/oversea/partner/serviceorder/{out_order_no}/cancel']->pos
     'service_id' => '2002000000000558128851361561536',
     'sub_mchid'  => '1900000109',
     'reason'     => '用户投诉',
+    'appid'      => 'wxd678efh567hg6787',
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -76,6 +80,7 @@ $response = $instance->v3->payscore->oversea->partner->serviceorder->_out_order_
     'service_id' => '2002000000000558128851361561536',
     'sub_mchid'  => '1900000109',
     'reason'     => '用户投诉',
+    'appid'      => 'wxd678efh567hg6787',
   ],
 ]);
 print_r($response->getStatusCode() === 204);
@@ -89,6 +94,7 @@ $response = $instance->chain('v3/payscore/oversea/partner/serviceorder/{out_orde
     'service_id' => '2002000000000558128851361561536',
     'sub_mchid'  => '1900000109',
     'reason'     => '用户投诉',
+    'appid'      => 'wxd678efh567hg6787',
   ],
 ]);
 print_r($response->getStatusCode() === 204);
@@ -102,6 +108,7 @@ $response = $instance['v3/payscore/oversea/partner/serviceorder/{out_order_no}/c
     'service_id' => '2002000000000558128851361561536',
     'sub_mchid'  => '1900000109',
     'reason'     => '用户投诉',
+    'appid'      => 'wxd678efh567hg6787',
   ],
 ]);
 print_r($response->getStatusCode() === 204);

@@ -367,6 +367,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | name {data-required data-indent=1} | string | 优惠名称
 | description {data-required data-indent=1} | string | 优惠说明
 | count {data-indent=1} | integer | 优惠数量
+| amount {data-indent=1} | integer | 优惠金额
 | risk_fund | object {data-tooltip="对应PHP的array"} | 订单风险金
 | name {data-required data-indent=1} | string | 风险金名称
 | amount {data-required data-indent=1} | integer | 风险金额

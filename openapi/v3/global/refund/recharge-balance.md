@@ -71,7 +71,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | 返回字典 | 类型 {.type} | 描述 {.desc}
 | --- | --- | ---
 | remaining_amount {data-required} | integer | 账户可用余额
-| currency {data-required} | string | 货币类型
+| currency {data-required} | string | 币种
 
 {.im-table #response}
 

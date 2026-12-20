@@ -77,6 +77,8 @@
 | ubo_period_end {data-required data-indent=2} | string | 证件有效期结束时间
 | addition_info {data-indent=1} | object {data-tooltip="对应PHP的array"} | 补充材料
 | confirm_mchid_list {data-indent=2} | string[] | 待确认商户号列表
+| business_addition_pics {data-indent=2} | string[] | 补充材料
+| business_addition_msg {data-indent=2} | string | 补充说明
 | headers {data-required} | object {data-tooltip="对应PHP的array"} | 声明请求的头参数
 | Wechatpay-Serial {data-required data-indent=1} | string | 微信支付公钥ID/平台证书序列号
 
@@ -167,7 +169,9 @@ $instance->v3->apply4subject->applyment->postAsync([
       'ubo_period_end'       => '2026-06-06',
     ],],
     'addition_info'       => [
-      'confirm_mchid_list' => ['string'],
+      'confirm_mchid_list'     => ['string'],
+      'business_addition_pics' => ['string'],
+      'business_addition_msg'  => 'example_business_addition_msg',
     ],
   ],
   'headers' => [
@@ -263,7 +267,9 @@ $instance->chain('v3/apply4subject/applyment')->postAsync([
       'ubo_period_end'       => '2026-06-06',
     ],],
     'addition_info'       => [
-      'confirm_mchid_list' => ['string'],
+      'confirm_mchid_list'     => ['string'],
+      'business_addition_pics' => ['string'],
+      'business_addition_msg'  => 'example_business_addition_msg',
     ],
   ],
   'headers' => [
@@ -359,7 +365,9 @@ $instance['v3/apply4subject/applyment']->postAsync([
       'ubo_period_end'       => '2026-06-06',
     ],],
     'addition_info'       => [
-      'confirm_mchid_list' => ['string'],
+      'confirm_mchid_list'     => ['string'],
+      'business_addition_pics' => ['string'],
+      'business_addition_msg'  => 'example_business_addition_msg',
     ],
   ],
   'headers' => [
@@ -455,7 +463,9 @@ $response = $instance->v3->apply4subject->applyment->post([
       'ubo_period_end'       => '2026-06-06',
     ],],
     'addition_info'       => [
-      'confirm_mchid_list' => ['string'],
+      'confirm_mchid_list'     => ['string'],
+      'business_addition_pics' => ['string'],
+      'business_addition_msg'  => 'example_business_addition_msg',
     ],
   ],
   'headers' => [
@@ -548,7 +558,9 @@ $response = $instance->chain('v3/apply4subject/applyment')->post([
       'ubo_period_end'       => '2026-06-06',
     ],],
     'addition_info'       => [
-      'confirm_mchid_list' => ['string'],
+      'confirm_mchid_list'     => ['string'],
+      'business_addition_pics' => ['string'],
+      'business_addition_msg'  => 'example_business_addition_msg',
     ],
   ],
   'headers' => [
@@ -641,7 +653,9 @@ $response = $instance['v3/apply4subject/applyment']->post([
       'ubo_period_end'       => '2026-06-06',
     ],],
     'addition_info'       => [
-      'confirm_mchid_list' => ['string'],
+      'confirm_mchid_list'     => ['string'],
+      'business_addition_pics' => ['string'],
+      'business_addition_msg'  => 'example_business_addition_msg',
     ],
   ],
   'headers' => [
