@@ -85,7 +85,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | --- | --- | ---
 | out_batch_no {data-required} | string | 商家批次单号
 | signature_no {data-required} | string | 电子回单申请单号
-| signature_status | string | 电子回单状态
+| signature_status | string | 电子回单状态<br/>`ACCEPTED` \| `FINISHED` 枚举值之一
 | hash_type | string | 电子回单文件的hash方法
 | hash_value | string | 电子回单文件的hash值
 | download_url | string | 电子回单文件的下载地址

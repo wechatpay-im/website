@@ -25,7 +25,7 @@
 | count {data-indent=2} | integer | 优惠数量
 | amount {data-indent=2} | integer | 付费金额
 | risk_fund {data-required data-indent=1} | object {data-tooltip="对应PHP的array"} | 订单风险金
-| name {data-required data-indent=2} | string | 风险金名称
+| name {data-required data-indent=2} | string | 风险金名称<br/>`DEPOSIT` \| `ADVANCE` \| `CASH_DEPOSIT` 枚举值之一
 | amount {data-required data-indent=2} | integer | 风险金额
 | description {data-indent=2} | string | 风险说明
 | time_range {data-required data-indent=1} | object {data-tooltip="对应PHP的array"} | 服务时间段
@@ -349,8 +349,8 @@ print_r(json_decode((string) $response->getBody(), true));
 | sub_mchid {data-required} | string | 子商户号
 | channel_id {data-required} | string | 渠道商商户号
 | service_introduction {data-required} | string | 服务信息
-| state {data-required} | string | 服务订单状态
-| state_description | string | 订单状态说明
+| state {data-required} | string | 服务订单状态<br/>`CREATED` \| `DOING` \| `DONE` \| `REVOKED` \| `EXPIRED` 枚举值之一
+| state_description | string | 订单状态说明<br/>`USER_CONFIRM` \| `MCH_COMPLETE` 枚举值之一
 | post_payments | object[] {data-tooltip="对应PHP的array"} | 后付费项目
 | name {data-required data-indent=1} | string | 付费项目名称
 | description {data-indent=1} | string | 付费说明
@@ -362,7 +362,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | count {data-indent=1} | integer | 优惠数量
 | amount {data-indent=1} | integer | 优惠金额
 | risk_fund | object {data-tooltip="对应PHP的array"} | 订单风险金
-| name {data-required data-indent=1} | string | 风险金名称
+| name {data-required data-indent=1} | string | 风险金名称<br/>`ADVANCE` \| `CASH_DEPOSIT` 枚举值之一
 | amount {data-required data-indent=1} | integer | 风险金额
 | description {data-indent=1} | string | 风险说明
 | time_range | object {data-tooltip="对应PHP的array"} | 服务时间段
@@ -497,8 +497,8 @@ print_r(json_decode((string) $response->getBody(), true));
 | sub_appid | string | 子商户应用ID
 | sub_mchid {data-required} | string | 子商户号
 | service_introduction {data-required} | string | 服务信息
-| state {data-required} | string | 服务订单状态
-| state_description | string | 订单状态说明
+| state {data-required} | string | 服务订单状态<br/>`CREATED` \| `DOING` \| `DONE` \| `REVOKED` \| `EXPIRED` 枚举值之一
+| state_description | string | 订单状态说明<br/>`USER_CONFIRM` \| `MCH_COMPLETE` 枚举值之一
 | post_payments | object[] {data-tooltip="对应PHP的array"} | 后付费项目
 | name {data-required data-indent=1} | string | 付费名称
 | description {data-indent=1} | string | 付费说明
@@ -510,27 +510,27 @@ print_r(json_decode((string) $response->getBody(), true));
 | amount {data-indent=1} | integer | 优惠金额
 | count {data-indent=1} | integer | 优惠数量
 | risk_fund {data-required} | object {data-tooltip="对应PHP的array"} | 订单风险金
-| name {data-required data-indent=1} | string | 风险金名称
+| name {data-required data-indent=1} | string | 风险金名称<br/>`ADVANCE` \| `CASH_DEPOSIT` 枚举值之一
 | amount {data-required data-indent=1} | integer | 风险金额
 | description {data-indent=1} | string | 风险说明
 | total_amount | integer | 总金额
 | need_collection | boolean | 是否需要收款
 | collection | object {data-tooltip="对应PHP的array"} | 收款信息
-| state {data-required data-indent=1} | string | 收款状态
+| state {data-required data-indent=1} | string | 收款状态<br/>`USER_PAYING` \| `USER_PAID` 枚举值之一
 | total_amount {data-indent=1} | integer | 总收款金额
 | paying_amount {data-indent=1} | integer | 待收金额
 | paid_amount {data-indent=1} | integer | 已收金额
 | details {data-indent=1} | object[] {data-tooltip="对应PHP的array"} | 收款明细列表
 | seq {data-indent=2} | integer | 收款序号
 | amount {data-indent=2} | integer | 单笔收款金额
-| paid_type {data-indent=2} | string | 收款成功渠道
+| paid_type {data-indent=2} | string | 收款成功渠道<br/>`NEWTON` \| `MCH` 枚举值之一
 | paid_time {data-indent=2} | string | 收款成功时间
 | transaction_id {data-indent=2} | string | 微信支付交易单号
 | promotion_detail {data-indent=2} | object[] {data-tooltip="对应PHP的array"} | 优惠功能
 | coupon_id {data-required data-indent=3} | string | 券ID
 | name {data-indent=3} | string | 优惠名称
-| scope {data-indent=3} | string | 优惠范围
-| type {data-indent=3} | string | 优惠类型
+| scope {data-indent=3} | string | 优惠范围<br/>`GLOBAL` \| `SINGLE` 枚举值之一
+| type {data-indent=3} | string | 优惠类型<br/>`CASH` \| `NOCASH` 枚举值之一
 | amount {data-required data-indent=3} | integer | 优惠券面额
 | stock_id {data-indent=3} | string | 活动ID
 | wechatpay_contribute {data-indent=3} | integer | 微信出资

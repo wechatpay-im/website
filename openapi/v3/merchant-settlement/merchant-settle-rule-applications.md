@@ -106,7 +106,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | --- | --- | ---
 | application_id {data-required} | string | 申请单编号
 | application_process_info | string | 申请单处理信息
-| application_state | string | 申请单状态
+| application_state | string | 申请单状态<br/>`PROCESSING` \| `PASSED` \| `FAILED` 枚举值之一
 | update_time | string | 最后更新时间
 | acquiring_bank_id | string | 从业机构号
 | channel_id | string | 渠道商户号

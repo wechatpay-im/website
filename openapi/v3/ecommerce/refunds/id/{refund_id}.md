@@ -105,7 +105,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | user_received_account | string | 退款入账账户
 | success_time | string | 退款成功时间
 | create_time {data-required} | string | 退款创建时间
-| status {data-required} | string | 退款状态<br/>`SUCCESS` \| `CLOSE` \| `PROCESSING` \| `ABNORMAL` 枚举值之一
+| status {data-required} | string | 退款状态<br/>`SUCCESS` \| `CLOSE` \| `PROCESSING` \| `ABNORMAL` \| `CLOSED` 枚举值之一
 | amount {data-required} | object {data-tooltip="对应PHP的array"} | 退款金额信息
 | refund {data-required data-indent=1} | integer | 退款金额
 | from {data-indent=1} | object[] {data-tooltip="对应PHP的array"} | 退款出资账户及金额
@@ -122,7 +122,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | amount {data-required data-indent=1} | integer | 优惠券面额
 | refund_amount {data-required data-indent=1} | integer | 优惠退款金额
 | refund_account | string | 退款出资商户<br/>`REFUND_SOURCE_SUB_MERCHANT` \| `REFUND_SOURCE_PARTNER_ADVANCE` 枚举值之一
-| funds_account | string | 资金账户<br/>`AVAILABLE` \| `UNSETTLED` \| `OPERATION` \| `BASIC` \| `ECNY_BASIC` 枚举值之一
+| funds_account | string | 资金账户<br/>`AVAILABLE` \| `UNSETTLED` \| `OPERATION` \| `BASIC` \| `ECNY_BASIC` \| `UNAVAILABLE` 枚举值之一
 
 {.im-table #response}
 

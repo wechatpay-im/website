@@ -604,7 +604,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | amount {data-indent=1} | integer | 优惠金额
 | count {data-indent=1} | integer | 优惠数量
 | risk_fund | object {data-tooltip="对应PHP的array"} | 订单风险金
-| name {data-required data-indent=1} | string | 风险金名称
+| name {data-required data-indent=1} | string | 风险金名称<br/>`DEPOSIT` \| `ADVANCE` \| `CASH_DEPOSIT` 枚举值之一
 | amount {data-required data-indent=1} | integer | 风险金额
 | description {data-indent=1} | string | 风险说明
 | total_amount | integer | 总金额

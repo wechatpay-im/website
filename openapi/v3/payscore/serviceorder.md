@@ -29,7 +29,7 @@
 | start_location {data-indent=2} | string | 服务开始地点
 | end_location {data-indent=2} | string | 服务结束地点
 | risk_fund {data-required data-indent=1} | object {data-tooltip="对应PHP的array"} | 服务风险金
-| name {data-required data-indent=2} | string | 风险名称
+| name {data-required data-indent=2} | string | 风险名称<br/>`DEPOSIT` \| `ADVANCE` \| `CASH_DEPOSIT` 枚举值之一
 | amount {data-required data-indent=2} | number | 风险金额
 | description {data-indent=2} | string | 风险说明
 | attach {data-indent=1} | string | 商户数据包
@@ -605,22 +605,6 @@ print_r(json_decode((string) $response->getBody(), true));
 | unit_price {data-indent=4} | number | 商品价格
 | discount_amount {data-indent=4} | number | 商品优惠金额
 | goods_remark {data-indent=4} | string | 商品备注
-| promotion_detail {data-indent=1} | string[] | 优惠功能
-| coupon_id {data-indent=1} | string | 券ID
-| name {data-indent=1} | string | 优惠名称
-| scope {data-indent=1} | string | 优惠范围
-| type {data-indent=1} | string | 优惠类型
-| stock_id {data-indent=1} | string | 活动ID
-| wechatpay_contribute {data-indent=1} | integer | 微信出资
-| merchant_contribute {data-indent=1} | integer | 商户出资
-| other_contribute {data-indent=1} | integer | 其他出资
-| currency {data-indent=1} | string | 优惠币种
-| goods_detail {data-indent=1} | string[] | 单品列表
-| goods_id {data-indent=1} | string | 商品编码
-| quantity {data-indent=1} | integer | 商品数量
-| unit_price {data-indent=1} | integer | 商品价格
-| discount_amount {data-indent=1} | integer | 商品优惠金额
-| goods_remark {data-indent=1} | string | 商品备注
 | time_range | object {data-tooltip="对应PHP的array"} | 服务时间
 | start_time {data-indent=1} | string | 服务开始时间
 | end_time {data-indent=1} | string | 服务结束时间

@@ -159,7 +159,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | total {data-required data-indent=1} | number | 订单金额
 | refund {data-required data-indent=1} | number | 退款金额
 | from {data-indent=1} | object[] {data-tooltip="对应PHP的array"} | 退款出资账户及金额
-| account {data-required data-indent=2} | string | 出资账户类型
+| account {data-required data-indent=2} | string | 出资账户类型<br/>`AVAILABLE` \| `UNAVAILABLE` 枚举值之一
 | amount {data-required data-indent=2} | number | 出资金额
 | payer_total {data-required data-indent=1} | number | 用户支付金额
 | payer_refund {data-required data-indent=1} | number | 用户退款金额
@@ -170,8 +170,8 @@ print_r(json_decode((string) $response->getBody(), true));
 | refund_fee {data-indent=1} | number | 手续费退款金额
 | promotion_detail | object[] {data-tooltip="对应PHP的array"} | 优惠退款信息
 | promotion_id {data-required data-indent=1} | string | 券ID
-| scope {data-required data-indent=1} | string | 优惠范围
-| type {data-required data-indent=1} | string | 优惠类型
+| scope {data-required data-indent=1} | string | 优惠范围<br/>`GLOBAL` \| `SINGLE` 枚举值之一
+| type {data-required data-indent=1} | string | 优惠类型<br/>`CASH` \| `NOCASH` 枚举值之一
 | amount {data-required data-indent=1} | number | 优惠券面额
 | refund_amount {data-required data-indent=1} | number | 优惠退款金额
 | goods_detail {data-indent=1} | object[] {data-tooltip="对应PHP的array"} | 商品列表

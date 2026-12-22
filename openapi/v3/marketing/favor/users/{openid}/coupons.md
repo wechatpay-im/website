@@ -272,7 +272,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | stock_id {data-indent=1} | string | 批次号
 | coupon_id {data-indent=1} | string | 代金券id
 | coupon_name {data-indent=1} | string | 代金券名称
-| status {data-indent=1} | string | 代金券状态<br/>`SENDED` \| `USED` \| `EXPIRED` \| `RECOVER` 枚举值之一
+| status {data-indent=1} | string | 代金券状态<br/>`SENDED` \| `USED` \| `EXPIRED` \| `RECOVER` \| `REVOKED` 枚举值之一
 | description {data-indent=1} | string | 使用说明
 | create_time {data-indent=1} | string | 领券时间
 | coupon_type {data-indent=1} | string | 券类型<br/>`NORMAL` \| `CUT_TO` 枚举值之一

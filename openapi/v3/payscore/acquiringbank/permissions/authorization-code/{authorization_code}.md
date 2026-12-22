@@ -110,7 +110,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | openid | string | 服务商公众号下的用户标识
 | sub_openid | string | 子商户公众号下的用户标识
 | authorization_code {data-required} | string | 授权协议号
-| authorization_state {data-required} | string | 授权状态
+| authorization_state {data-required} | string | 授权状态<br/>`UNBINDUSER` \| `AVAILABLE` \| `UNAVAILABLE` 枚举值之一
 | notify_url | string | 授权通知地址
 | cancel_authorization_time | string | 最近一次解除授权时间
 | authorization_success_time | string | 最近一次授权成功时间

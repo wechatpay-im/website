@@ -445,8 +445,8 @@ print_r(json_decode((string) $response->getBody(), true));
 | promotion_detail {data-indent=2} | object[] {data-tooltip="对应PHP的array"} | 优惠功能
 | coupon_id {data-indent=3} | string | 券ID
 | name {data-indent=3} | string | 优惠名称
-| scope {data-indent=3} | string | 优惠范围
-| type {data-indent=3} | string | 优惠类型
+| scope {data-indent=3} | string | 优惠范围<br/>`GLOBAL` \| `SINGLE` 枚举值之一
+| type {data-indent=3} | string | 优惠类型<br/>`CASH` \| `NOCASH` 枚举值之一
 | amount {data-indent=3} | integer | 优惠券面额
 | stock_id {data-indent=3} | string | 活动ID
 | wechatpay_contribute {data-indent=3} | integer | 微信出资
@@ -454,24 +454,11 @@ print_r(json_decode((string) $response->getBody(), true));
 | other_contribute {data-indent=3} | integer | 其他出资
 | currency {data-indent=3} | string | 优惠币种
 | goods_detail {data-indent=3} | object[] {data-tooltip="对应PHP的array"} | 单品列表
+| goods_id {data-required data-indent=4} | string | 商品编码
 | quantity {data-indent=4} | integer | 商品数量
 | unit_price {data-indent=4} | integer | 商品价格
 | discount_amount {data-indent=4} | integer | 商品优惠金额
 | goods_remark {data-indent=4} | string | 商品备注
-| quantity {data-indent=3} | integer | 商品数量
-| unit_price {data-indent=3} | integer | 商品价格
-| discount_amount {data-indent=3} | integer | 商品优惠金额
-| goods_remark {data-indent=3} | string | 商品备注
-| promotion_detail {data-indent=1} | string[] | 优惠功能
-| name {data-indent=1} | string | 优惠名称
-| scope {data-indent=1} | string | 优惠范围
-| type {data-indent=1} | string | 优惠类型
-| stock_id {data-indent=1} | string | 活动ID
-| wechatpay_contribute {data-indent=1} | integer | 微信出资
-| merchant_contribute {data-indent=1} | integer | 商户出资
-| other_contribute {data-indent=1} | integer | 其他出资
-| currency {data-indent=1} | string | 优惠币种
-| goods_detail {data-indent=1} | string[] | 单品列表
 | time_range | object {data-tooltip="对应PHP的array"} | 服务时间
 | start_time {data-indent=1} | string | 服务开始时间
 | end_time {data-indent=1} | string | 服务结束时间

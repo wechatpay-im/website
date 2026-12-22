@@ -14,7 +14,7 @@ description: 服务商可以通过该接口查询转账批次单以及指定状�
 | need_query_detail {data-required data-indent=1} | boolean | 是否查询转账明细单
 | offset {data-indent=1} | integer | 请求资源起始位置
 | limit {data-indent=1} | integer | 最大资源条数
-| detail_status {data-indent=1} | string | 明细状态<br/>`ALL` \| `SUCCESS` \| `FAIL` \| `REFUND` 枚举值之一
+| detail_status {data-indent=1} | string | 明细状态<br/>`ALL` \| `SUCCESS` \| `FAIL` \| `REFUND` \| `WAIT_PAY` 枚举值之一
 
 {.im-table #request}
 
@@ -116,8 +116,8 @@ print_r(json_decode((string) $response->getBody(), true));
 | out_batch_no {data-required} | string | 商家批次单号
 | batch_id {data-required} | string | 微信支付批次单号
 | sub_appid | string | 特约商户appid
-| batch_status {data-required} | string | 批次状态
-| batch_type {data-required} | string | 批次类型
+| batch_status {data-required} | string | 批次状态<br/>`WAIT_PAY` \| `ACCEPTED` \| `PROCESSING` \| `CLOSED` \| `FINISHED` 枚举值之一
+| batch_type {data-required} | string | 批次类型<br/>`API` \| `WEB` 枚举值之一
 | authorization_type {data-required} | string | 特约商户授权类型<br/>`INFORMATION_AUTHORIZATION_TYPE` \| `FUND_AUTHORIZATION_TYPE` \| `INFORMATION_AND_FUND_AUTHORIZATION_TYPE` 枚举值之一
 | batch_name {data-required} | string | 批次名称
 | batch_remark {data-required} | string | 批次备注
@@ -133,7 +133,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | transfer_detail_list {data-required} | object[] {data-tooltip="对应PHP的array"} | 转账明细单列表
 | detail_id {data-required data-indent=1} | string | 微信支付明细单号
 | out_detail_no {data-required data-indent=1} | string | 商家明细单号
-| detail_status {data-required data-indent=1} | string | 明细状态
+| detail_status {data-required data-indent=1} | string | 明细状态<br/>`INIT` \| `WAIT_PAY` \| `PROCESSING` \| `SUCCESS` \| `FAIL` \| `REFUND` 枚举值之一
 | sp_appid | string | 服务商的appid
 | transfer_purpose | string | 批量转账用途<br/>`GOODSPAYMENT` \| `COMMISSION` \| `REFUND` \| `REIMBURSEMENT` \| `FREIGHT` \| `OTHERS` 枚举值之一
 | transfer_scene | string | 转账场景<br/>`ORDINARY_TRANSFER` \| `PAYROLL_CARD_TRANSFER` 枚举值之一

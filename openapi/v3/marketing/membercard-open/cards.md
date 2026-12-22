@@ -407,7 +407,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | balance_path {data-indent=1} | string | 储值小程序path
 | balance_url {data-indent=1} | string | 储值url
 | user_information_form | object {data-tooltip="对应PHP的array"} | 开卡信息
-| common_field_list {data-indent=1} | string[] | 平台提供的通用开卡信息字段<br/>`USER_FORM_FLAG_MOBILE` \| `USER_FORM_FLAG_SEX` \| `USER_FORM_FLAG_NAME` \| `USER_FORM_FLAG_BIRTHDAY` \| `USER_FORM_FLAG_ADDRESS` \| `USER_FORM_FLAG_EMAIL` \| `USER_FORM_FLAG_CITY` 枚举值之一
+| common_field_list {data-indent=1} | string[] | 平台提供的通用开卡信息字段<br/>`USER_FORM_FLAG_MOBILE` \| `USER_FORM_FLAG_SEX` \| `USER_FORM_FLAG_NAME` \| `USER_FORM_FLAG_BIRTHDAY` \| `USER_FORM_FLAG_ADDRESS` \| `USER_FORM_FLAG_EMAIL` \| `USER_FORM_FLAG_CITY` \| `USER_FORM_FLAG_IDENTITY` 枚举值之一
 | custom_field_list {data-indent=1} | object[] {data-tooltip="对应PHP的array"} | 商户自定义的开卡信息字段
 | type {data-indent=2} | string | 商户自定义的开卡信息字段类型<br/>`TEXT` \| `SELECT` \| `RADIO` \| `CHECK_BOX` 枚举值之一
 | name {data-indent=2} | string | 字段名称
@@ -422,8 +422,8 @@ print_r(json_decode((string) $response->getBody(), true));
 | member_price_word {data-indent=1} | string | 会员专享价文案
 | member_price_appid {data-indent=1} | string | 会员专享价跳转AppID
 | member_price_path {data-indent=1} | string | 会员专享价跳转path
-| member_price_title {data-indent=1} | string | 会员专享价标题
-| favor_module_title {data-indent=1} | string | 会员优惠栏目名称
+| member_price_title {data-indent=1} | string | 会员专享价标题<br/>`MEMBER_PRICE` \| `MEMBER_ACTIVITY` 枚举值之一
+| favor_module_title {data-indent=1} | string | 会员优惠栏目名称<br/>`FAVOR` \| `VIP` 枚举值之一
 | service_modules | object[] {data-tooltip="对应PHP的array"} | 会员服务项
 | service_module_id {data-required data-indent=1} | string | 会员服务项id
 | jump_miniprogram {data-indent=1} | object {data-tooltip="对应PHP的array"} | 跳转小程序

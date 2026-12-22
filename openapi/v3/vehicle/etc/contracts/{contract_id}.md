@@ -96,7 +96,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | sub_appid | string | 子商户appid
 | sub_mchid | string | 特约商户号
 | contract_id {data-required} | string | ETC扣费授权协议号
-| bind_state {data-required} | string | ETC绑定状态
+| bind_state {data-required} | string | ETC绑定状态<br/>`OPENED` \| `PAUSE` \| `DELETED` 枚举值之一
 | plate_number {data-required} | string | 绑定的车牌号
 | sub_openid | string | 用户在发起签约子APP的标识
 

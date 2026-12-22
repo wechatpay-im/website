@@ -430,7 +430,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | out_order_no {data-required} | string | 商户服务订单号
 | service_id {data-required} | string | 服务ID
 | service_introduction {data-required} | string | 服务信息
-| state {data-required} | string | 服务订单状态
+| state {data-required} | string | 服务订单状态<br/>`GOING` \| `REVOKED` \| `EXPIRED` 枚举值之一
 | state_description | string | 订单状态说明
 | post_payments | object[] {data-tooltip="对应PHP的array"} | 后付费项目
 | name {data-indent=1} | string | 付费名称

@@ -98,11 +98,11 @@ print_r(json_decode((string) $response->getBody(), true));
 | create_time {data-required} | string | 订单创建时间
 | out_trade_no {data-required} | string | 商户订单号
 | transaction_id | string | 微信支付订单号
-| trade_state {data-required} | string | 交易状态
+| trade_state {data-required} | string | 交易状态<br/>`SUCCESS` \| `ACCEPTED` \| `REFUND` 枚举值之一
 | trade_state_description | string | 交易状态描述
 | success_time | string | 支付完成时间
 | bank_type | string | 付款银行
-| user_repaid | string | 用户是否已还款
+| user_repaid | string | 用户是否已还款<br/>`Y` \| `N` 枚举值之一
 | attach | string | 附加数据
 | trade_scene {data-required} | string | 交易场景
 | parking_info | object {data-tooltip="对应PHP的array"} | 停车场景信息
@@ -125,8 +125,8 @@ print_r(json_decode((string) $response->getBody(), true));
 | promotion_detail | object[] {data-tooltip="对应PHP的array"} | 优惠信息
 | coupon_id {data-required data-indent=1} | string | 券ID
 | name {data-indent=1} | string | 优惠名称
-| scope {data-indent=1} | string | 优惠范围
-| type {data-indent=1} | string | 优惠类型
+| scope {data-indent=1} | string | 优惠范围<br/>`GLOBAL` \| `SINGLE` 枚举值之一
+| type {data-indent=1} | string | 优惠类型<br/>`CASH` \| `NOCASH` 枚举值之一
 | stock_id {data-indent=1} | string | 活动ID
 | amount {data-required data-indent=1} | integer | 优惠券面额
 | wechatpay_contribute {data-indent=1} | integer | 微信出资

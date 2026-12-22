@@ -348,8 +348,8 @@ print_r(json_decode((string) $response->getBody(), true));
 | promotion_detail | object[] {data-tooltip="对应PHP的array"} | 优惠信息
 | coupon_id {data-required data-indent=1} | string | 券ID
 | name {data-indent=1} | string | 优惠名称
-| scope {data-indent=1} | string | 优惠范围
-| type {data-indent=1} | string | 优惠类型
+| scope {data-indent=1} | string | 优惠范围<br/>`GLOBAL` \| `SINGLE` 枚举值之一
+| type {data-indent=1} | string | 优惠类型<br/>`CASH` \| `NOCASH` 枚举值之一
 | amount {data-required data-indent=1} | number | 优惠券面额
 | stock_id {data-indent=1} | string | 活动ID
 | wechatpay_contribute {data-indent=1} | number | 微信出资

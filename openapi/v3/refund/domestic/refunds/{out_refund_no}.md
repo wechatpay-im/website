@@ -116,7 +116,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | promotion_detail | object[] {data-tooltip="对应PHP的array"} | 优惠退款信息
 | promotion_id {data-required data-indent=1} | string | 券ID
 | scope {data-required data-indent=1} | string | 优惠范围<br/>`GLOBAL` \| `SINGLE` 枚举值之一
-| type {data-required data-indent=1} | string | 优惠类型<br/>`COUPON` \| `DISCOUNT` 枚举值之一
+| type {data-required data-indent=1} | string | 优惠类型<br/>`COUPON` \| `DISCOUNT` \| `CASH` \| `NOCASH` 枚举值之一
 | amount {data-required data-indent=1} | integer | 优惠券面额
 | refund_amount {data-required data-indent=1} | integer | 优惠退款金额
 | goods_detail {data-indent=1} | object[] {data-tooltip="对应PHP的array"} | 商品列表

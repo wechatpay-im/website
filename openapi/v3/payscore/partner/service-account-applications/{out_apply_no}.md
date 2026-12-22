@@ -77,7 +77,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | sub_appid | string | 子商户应用ID
 | out_apply_no {data-required} | string | 申请单号
 | result_notify_url | string | 绑定结果回调通知地址
-| apply_state {data-required} | string | 受理状态
+| apply_state {data-required} | string | 受理状态<br/>`PROCESSING` \| `APPROVED` \| `REJECTED` 枚举值之一
 | reject_reason | string | 拒绝原因
 
 {.im-table #response}

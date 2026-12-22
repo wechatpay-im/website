@@ -254,7 +254,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | out_trade_no {data-required} | string | 商户订单号
 | transaction_id | string | 微信支付订单号
 | trade_type | string | 交易类型
-| trade_state {data-required} | string | 交易状态
+| trade_state {data-required} | string | 交易状态<br/>`REFUND` \| `ACCEPTED` \| `PAY_FAIL` \| `PAY_BACK` 枚举值之一
 | trade_state_desc | string | 交易状态描述
 | bank_type | string | 付款银行
 | attach | string | 商户数据
@@ -273,7 +273,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | promotion_detail | object[] {data-tooltip="对应PHP的array"} | 优惠详情
 | coupon_id {data-indent=1} | string | 券ID
 | name {data-indent=1} | string | 优惠名称
-| scope {data-indent=1} | string | 优惠范围
+| scope {data-indent=1} | string | 优惠范围<br/>`GLOBAL` \| `SINGLE` 枚举值之一
 | type {data-indent=1} | string | 优惠类型
 | amount {data-indent=1} | number | 优惠券面额
 | stock_id {data-indent=1} | string | 活动ID

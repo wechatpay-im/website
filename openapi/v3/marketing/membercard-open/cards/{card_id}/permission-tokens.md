@@ -11,7 +11,7 @@ description: 生成商户预授权投放会员卡的凭证
 | --- | --- | ---
 | card_id {data-required} | string | 会员卡模板id
 | json {data-required} | object {data-tooltip="对应PHP的array"} | 声明请求的`JSON`数据结构
-| activate_type {data-required data-indent=1} | string | 激活类型
+| activate_type {data-required data-indent=1} | string | 激活类型<br/>`AUTO_ACTIVATE` \| `JUMP_ACTIVATE` 枚举值之一
 | navigate_back_previous_page {data-indent=1} | boolean | 设置用户在开卡完成后，是否返回拉起开卡组件的商家页面
 | activate_url {data-indent=1} | string | 跳转激活的url
 | activate_appid {data-indent=1} | string | 跳转激活的appid

@@ -241,7 +241,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | amount {data-required} | object {data-tooltip="对应PHP的array"} | 订单金额
 | refund {data-required data-indent=1} | integer | 退款金额
 | from {data-indent=1} | object[] {data-tooltip="对应PHP的array"} | 退款出资账户及金额
-| account {data-required data-indent=2} | string | 出资账户类型
+| account {data-required data-indent=2} | string | 出资账户类型<br/>`AVAILABLE` \| `UNAVAILABLE` 枚举值之一
 | amount {data-required data-indent=2} | number | 出资金额
 | payer_refund {data-required data-indent=1} | integer | 用户退款金额
 | discount_refund {data-indent=1} | integer | 优惠退款金额

@@ -129,8 +129,8 @@ print_r(json_decode((string) $response->getBody(), true));
 | appid {data-required} | string | 服务商公众号ID
 | mchid {data-required} | string | 服务商商户号
 | service_introduction {data-required} | string | 服务信息
-| state {data-required} | string | 服务订单状态
-| state_description | string | 订单状态说明
+| state {data-required} | string | 服务订单状态<br/>`CREATED` \| `DOING` \| `DONE` \| `REVOKED` \| `EXPIRED` 枚举值之一
+| state_description | string | 订单状态说明<br/>`USER_CONFIRM` \| `MCH_COMPLETE` 枚举值之一
 | post_payments | object[] {data-tooltip="对应PHP的array"} | 后付费项目
 | name {data-indent=1} | string | 付费名称
 | amount {data-indent=1} | number | 付费金额
@@ -141,19 +141,19 @@ print_r(json_decode((string) $response->getBody(), true));
 | description {data-indent=1} | string | 优惠说明
 | amount {data-indent=1} | number | 优惠金额
 | risk_fund | object {data-tooltip="对应PHP的array"} | 服务风险金
-| name {data-required data-indent=1} | string | 风险名称
+| name {data-required data-indent=1} | string | 风险名称<br/>`DEPOSIT` \| `ADVANCE` \| `CASH_DEPOSIT` 枚举值之一
 | amount {data-required data-indent=1} | number | 风险金额
 | description {data-indent=1} | string | 风险说明
 | total_amount | number | 总金额
 | need_collection | boolean | 是否需要收款
 | collection | object {data-tooltip="对应PHP的array"} | 收款信息
-| state {data-required data-indent=1} | string | 收款状态
+| state {data-required data-indent=1} | string | 收款状态<br/>`USER_PAYING` \| `USER_PAID` 枚举值之一
 | total_amount {data-indent=1} | number | 总收款金额
 | paying_amount {data-indent=1} | number | 待收金额
 | paid_amount {data-indent=1} | number | 已收金额
 | details {data-indent=1} | object[] {data-tooltip="对应PHP的array"} | 收款明细列表
 | amount {data-indent=2} | integer | 单笔收款金额
-| paid_type {data-indent=2} | string | 收款成功渠道
+| paid_type {data-indent=2} | string | 收款成功渠道<br/>`NEWTON` \| `MCH` 枚举值之一
 | paid_time {data-indent=2} | string | 收款成功时间
 | transaction_id {data-indent=2} | string | 微信支付交易单号
 | time_range | object {data-tooltip="对应PHP的array"} | 服务时间

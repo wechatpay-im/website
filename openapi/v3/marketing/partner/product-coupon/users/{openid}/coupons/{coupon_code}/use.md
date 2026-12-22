@@ -425,6 +425,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | used_count {data-required data-indent=1} | integer | 已使用次数
 | coupon_tag_info | object {data-tooltip="对应PHP的array"} | 用户商品券标签信息
 | coupon_tag_list {data-indent=1} | string[] | 用户商品券标签列表<br/>`MEMBER` \| `MEMBER_ACTIVITY` 枚举值之一
+| brand_id {data-required} | string | 品牌ID
 
 {.im-table #response}
 

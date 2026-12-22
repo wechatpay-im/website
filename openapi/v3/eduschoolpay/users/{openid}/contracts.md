@@ -12,7 +12,7 @@ description: 商户使用本接口来查询用户签约信息，返回用户在�
 | openid {data-required} | string | 商户appid下的用户标识
 | query {data-required} | object {data-tooltip="对应PHP的array"} | 声明请求的查询参数
 | plan_id {data-required data-indent=1} | string | 签约模板号
-| contract_status {data-required data-indent=1} | string | 签约状态
+| contract_status {data-required data-indent=1} | string | 签约状态<br/>`DELETE` \| `ALL` 枚举值之一
 | offset {data-indent=1} | integer | 分页页码
 | limit {data-indent=1} | integer | 分页大小
 
@@ -117,7 +117,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | appid {data-required data-indent=1} | string | 商户appid
 | openid {data-required data-indent=1} | string | 商户appid下的用户标识
 | plan_id {data-required data-indent=1} | string | 签约模板号
-| contract_status {data-required data-indent=1} | string | 签约状态
+| contract_status {data-required data-indent=1} | string | 签约状态<br/>`ADD` \| `DELETE` 枚举值之一
 | create_time {data-required data-indent=1} | string | 签约时间
 | out_contract_code {data-required data-indent=1} | string | 外部签约号
 | offset {data-required} | integer | 请求资源起始位置

@@ -15,7 +15,7 @@ description: 商户可通过该接口向指定用户发放关联了商品信息�
 | stock_id {data-required data-indent=1} | string | 批次号
 | out_request_no {data-required data-indent=1} | string | 发券凭证
 | coupon_code {data-indent=1} | string | 券code
-| coupon_type {data-required data-indent=1} | string | 券类型<br/>`NORMAL` \| `MEMBER` 枚举值之一
+| coupon_type {data-required data-indent=1} | string | 券类型<br/>`NORMAL` \| `MEMBER` \| `MEMBER_ACTIVITY` 枚举值之一
 | member_card_id {data-indent=1} | string | 会员卡ID
 
 {.im-table #request}

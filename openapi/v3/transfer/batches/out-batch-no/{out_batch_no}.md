@@ -14,7 +14,7 @@ description: 商户可以通过该接口查询转账批次单以及指定状态�
 | need_query_detail {data-required data-indent=1} | boolean | 是否查询转账明细单
 | offset {data-indent=1} | integer | 请求资源起始位置
 | limit {data-indent=1} | integer | 最大资源条数
-| detail_status {data-indent=1} | string | 明细状态
+| detail_status {data-indent=1} | string | 明细状态<br/>`WAIT_PAY` \| `ALL` \| `SUCCESS` \| `FAIL` 枚举值之一
 
 {.im-table #request}
 
@@ -116,8 +116,8 @@ print_r(json_decode((string) $response->getBody(), true));
 | out_batch_no {data-required data-indent=1} | string | 商家批次单号
 | batch_id {data-required data-indent=1} | string | 微信批次单号
 | appid {data-required data-indent=1} | string | 直连商户的appid
-| batch_status {data-required data-indent=1} | string | 批次状态
-| batch_type {data-required data-indent=1} | string | 批次类型
+| batch_status {data-required data-indent=1} | string | 批次状态<br/>`WAIT_PAY` \| `ACCEPTED` \| `PROCESSING` \| `FINISHED` \| `CLOSED` 枚举值之一
+| batch_type {data-required data-indent=1} | string | 批次类型<br/>`API` \| `WEB` 枚举值之一
 | batch_name {data-required data-indent=1} | string | 批次名称
 | batch_remark {data-required data-indent=1} | string | 批次备注
 | close_reason {data-indent=1} | string | 批次关闭原因<br/>`OVERDUE_CLOSE` \| `TRANSFER_SCENE_INVALID` \| `PAYER_ACCOUNT_ABNORMAL` 枚举值之一
@@ -133,7 +133,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | transfer_detail_list | object[] {data-tooltip="对应PHP的array"} | 转账明细单列表
 | detail_id {data-required data-indent=1} | string | 微信明细单号
 | out_detail_no {data-required data-indent=1} | string | 商家明细单号
-| detail_status {data-required data-indent=1} | string | 明细状态
+| detail_status {data-required data-indent=1} | string | 明细状态<br/>`INIT` \| `WAIT_PAY` \| `PROCESSING` \| `SUCCESS` \| `FAIL` 枚举值之一
 
 {.im-table #response}
 

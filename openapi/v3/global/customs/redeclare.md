@@ -142,6 +142,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | appid {data-required} | string | 机构APPID
 | mchid {data-required} | string | 商户号
 | state {data-required} | string | 报关状态<br/>`PROCESSING` \| `UNDECLARED` \| `SUBMITTED` \| `SUCCESS` \| `FAIL` \| `EXCEPT` 枚举值之一
+| out_trade_no {data-required} | string | 商户订单号
 | transaction_id {data-required} | string | 微信订单号
 | sub_order_no | string | 商户子订单号
 | sub_order_id | string | 微信子订单号

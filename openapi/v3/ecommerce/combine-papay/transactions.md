@@ -233,7 +233,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | sub_orders | object[] {data-tooltip="对应PHP的array"} | 子单信息
 | mchid {data-required data-indent=1} | string | 子单商户号
 | trade_type {data-required data-indent=1} | string | 交易类型
-| trade_state {data-required data-indent=1} | string | 交易状态
+| trade_state {data-required data-indent=1} | string | 交易状态<br/>`SUCCESS` \| `REFUND` \| `NOTPAY` \| `CLOSED` \| `USERPAYING` \| `PAYERROR` 枚举值之一
 | bank_type {data-indent=1} | string | 付款银行
 | attach {data-indent=1} | string | 附加数据
 | success_time {data-indent=1} | string | 支付完成时间

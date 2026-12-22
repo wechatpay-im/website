@@ -12,7 +12,7 @@ description: 仅微众技术商户可调用。微信支付将本次注销及解�
 | json {data-required} | object {data-tooltip="对应PHP的array"} | 声明请求的`JSON`数据结构
 | mchid {data-required data-indent=1} | string | 商户号
 | platform_trx_id {data-required data-indent=1} | string | 功能关闭变更申请单号
-| result {data-required data-indent=1} | string | 完成结果
+| result {data-required data-indent=1} | string | 完成结果<br/>`SUCCESS` \| `FAIL` 枚举值之一
 | finish_time {data-required data-indent=1} | string | 注销及解管完成时间
 | bal_account_no {data-required data-indent=1} | string {data-tooltip=微信支付公钥/平台证书加密后的BASE64字符串 data-encrypted=by-rsa-pubkey} | 本次注销的支用台账号
 | card_no {data-indent=1} | string {data-tooltip=微信支付公钥/平台证书加密后的BASE64字符串 data-encrypted=by-rsa-pubkey} | 本次注销卡号

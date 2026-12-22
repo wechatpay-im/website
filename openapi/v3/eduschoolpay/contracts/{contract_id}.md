@@ -75,7 +75,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | appid {data-required} | string | 商户appid
 | openid {data-required} | string | 商户appid下的用户标识
 | plan_id {data-required} | string | 签约模板号
-| contract_status {data-required} | string | 签约状态
+| contract_status {data-required} | string | 签约状态<br/>`ADD` \| `DELETE` 枚举值之一
 | create_time {data-required} | string | 签约时间
 | out_contract_code {data-required} | string | 外部签约号
 

@@ -396,7 +396,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | sub_appid | string | 子商户APPID
 | out_trade_no {data-required} | string | 商户订单号
 | trade_type {data-required} | string | 交易类型
-| trade_state {data-required} | string | 交易状态
+| trade_state {data-required} | string | 交易状态<br/>`SUCCESS` \| `REFUND` \| `NOTPAY` \| `CLOSED` \| `REVOKED` \| `USERPAYING` \| `PAYERROR` 枚举值之一
 | trade_state_desc {data-required} | string | 交易状态描述
 | bank_type {data-required} | string | 付款银行
 | attach | string | 商户数据

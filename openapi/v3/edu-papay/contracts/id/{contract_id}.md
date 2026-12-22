@@ -113,7 +113,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | plan_id | string | 签约模板号
 | contract_information | object {data-tooltip="对应PHP的array"} | 签约信息
 | contract_id {data-indent=1} | string | 签约协议号
-| contract_status {data-indent=1} | string | 签约状态
+| contract_status {data-indent=1} | string | 签约状态<br/>`ADD` \| `DELETE` 枚举值之一
 | create_time {data-indent=1} | string | 签约时间
 
 {.im-table #response}

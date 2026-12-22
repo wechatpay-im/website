@@ -111,7 +111,7 @@ print_r(json_decode((string) $response->getBody(), true));
 
 | 返回字典 | 类型 {.type} | 描述 {.desc}
 | --- | --- | ---
-| consumption_state | string | 押金消费状态
+| consumption_state | string | 押金消费状态<br/>`REVERSED` \| `SETTLING` \| `CONSUMED` 枚举值之一
 | total_amount | string | 押金标价金额
 | total_amount_currency | string | 押金标价币种
 | transaction_id | string | 微信订单号

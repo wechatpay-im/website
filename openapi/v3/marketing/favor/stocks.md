@@ -133,7 +133,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | fixed_normal_coupon {data-indent=2} | object {data-tooltip="对应PHP的array"} | 固定面额批次特定信息
 | coupon_amount {data-required data-indent=3} | integer | 面额
 | transaction_minimum {data-required data-indent=3} | integer | 门槛
-| coupon_type {data-indent=2} | string | 券或消费金类型
+| coupon_type {data-indent=2} | string | 券或消费金类型<br/>`NORMAL` \| `CUT_TO` 枚举值之一
 | goods_tag {data-indent=2} | string[] | 订单优惠标记
 | trade_type {data-indent=2} | string[] | 指定支付模式<br/>`MICROAPP` \| `APPPAY` \| `PPAY` \| `CARD` \| `FACE` \| `OTHER` 枚举值之一
 | combine_use {data-indent=2} | boolean | 是否可叠加其他优惠
@@ -142,7 +142,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | discount_percent {data-required data-indent=3} | integer | 折扣百分比
 | transaction_minimum {data-indent=3} | integer | 门槛
 | no_cash {data-required data-indent=1} | boolean | 是否无资金流
-| stock_type {data-required data-indent=1} | string | 批次类型<br/>`NORMAL` \| `DISCOUNT` \| `EXCHAHGE` \| `RANDOM` \| `DISCOUNT_CUT` 枚举值之一
+| stock_type {data-required data-indent=1} | string | 批次类型<br/>`NORMAL` \| `DISCOUNT` \| `EXCHAHGE` \| `RANDOM` \| `DISCOUNT_CUT` \| `OTHER` 枚举值之一
 | stock_id {data-indent=1} | string | 批次号
 | stock_creator_mchid {data-indent=1} | string | 创建批次的商户号
 | status {data-indent=1} | string | 批次状态<br/>`unactivated` \| `audit` \| `running` \| `stoped` \| `paused` 枚举值之一
