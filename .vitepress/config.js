@@ -5,6 +5,19 @@ const lastPathMdPattern = /(?:(?<=\/)index)?\.md$/
 
 const cache = new Map();
 
+const lastUpdated = {
+  text: '更新于',
+  formatOptions: {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    hourCycle: 'h23',
+    timeZone: 'Asia/Shanghai',
+    forceLocale: false,
+  },
+}
+const lightModeSwitchTitle = '浅色模式'
+const darkModeSwitchTitle = '深色模式'
+
 export default defineConfig({
   lang: 'zh-CN',
   title: 'wechatpay.im',
@@ -15,7 +28,17 @@ export default defineConfig({
   srcExclude: ['**/README.md'],
   sitemap: {
     hostname: baseUri,
-    xslUrl: '/sitemap.xsl',
+    xslUrl: '/sitemap.css',
+    xslType: 'css',
+    script: {
+      url: '/sitemap.js',
+      xmlns: 'http://www.w3.org/1999/xhtml',
+      location: 'top',
+      'data-lang': 'zh-CN',
+      'data-last-updated': JSON.stringify(lastUpdated),
+      'data-light-mode-switch-title': lightModeSwitchTitle,
+      'data-dark-mode-switch-title': darkModeSwitchTitle,
+    },
     transformItems: items => Promise.resolve(items.filter(item => Boolean(item?.lastmod))),
   },
   head: [
@@ -50,8 +73,8 @@ export default defineConfig({
     returnToTopLabel: '回到顶部',
     sidebarMenuLabel: '菜单',
     darkModeSwitchLabel: '主题模式',
-    lightModeSwitchTitle: '浅色模式',
-    darkModeSwitchTitle: '深色模式',
+    lightModeSwitchTitle,
+    darkModeSwitchTitle,
     aside: false,
     outline: {
       level: 'deep',
@@ -70,16 +93,7 @@ export default defineConfig({
       linkLabel: '返回首页',
       linkText: '返回首页',
     },
-    lastUpdated: {
-      text: '更新于',
-      formatOptions: {
-        dateStyle: 'medium',
-        timeStyle: 'short',
-        hourCycle: 'h23',
-        timeZone: 'Asia/Shanghai',
-        forceLocale: false,
-      },
-    },
+    lastUpdated,
     search: {
       provider: 'local',
       options: {

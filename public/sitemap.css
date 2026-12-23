@@ -1,0 +1,151 @@
+:root {
+  --vp-c-bg: #fff;
+  --vp-c-bg-soft: #f6f6f7;
+  --vp-c-text-1: rgba(60, 60, 67);
+  --vp-c-text-2: rgba(60, 60, 67, .78);
+  --vp-c-green-soft: rgba(16, 185, 129, .14);
+  --vp-c-brand-1: #3451b2;
+  --vp-c-brand-2: #3a5ccc;
+  --vp-c-border: #c2c2c4;
+  --vp-c-default-soft: rgba(142, 150, 170, .14);
+  --vp-c-neutral-inverse: #fff;
+  color-scheme: light;
+}
+/* without sitemap.js: follow the system preference */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([class]) {
+    --vp-c-bg: #1b1b1f;
+    --vp-c-bg-soft: #202127;
+    --vp-c-text-1: rgba(255, 255, 245, .86);
+    --vp-c-text-2: rgba(235, 235, 245, .6);
+    --vp-c-green-soft: rgba(16, 185, 129, .16);
+    --vp-c-brand-1: #a8b1ff;
+    --vp-c-brand-2: #5c73e7;
+    --vp-c-border: #3c3f44;
+    --vp-c-default-soft: rgba(101, 117, 133, .16);
+    --vp-c-neutral-inverse: #000;
+    color-scheme: dark;
+  }
+}
+/* with sitemap.js: follow the VitePress appearance preference */
+:root[class~="dark"] {
+  --vp-c-bg: #1b1b1f;
+  --vp-c-bg-soft: #202127;
+  --vp-c-text-1: rgba(255, 255, 245, .86);
+  --vp-c-text-2: rgba(235, 235, 245, .6);
+  --vp-c-green-soft: rgba(16, 185, 129, .16);
+  --vp-c-brand-1: #a8b1ff;
+  --vp-c-brand-2: #5c73e7;
+  --vp-c-border: #3c3f44;
+  --vp-c-default-soft: rgba(101, 117, 133, .16);
+  --vp-c-neutral-inverse: #000;
+  color-scheme: dark;
+}
+
+urlset {
+  display: block;
+  box-sizing: border-box;
+  max-width: 1440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 8px max(24px, env(safe-area-inset-right)) 50px max(24px, env(safe-area-inset-left));
+  font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--vp-c-text-1);
+  background-color: var(--vp-c-bg);
+  counter-reset: url;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+urlset::before {
+  content: "站点地图";
+  display: block;
+  margin: .67em 0;
+  font-size: 2em;
+  font-weight: bold;
+}
+url {
+  display: grid;
+  grid-template-columns: 5ch minmax(0, 1fr) auto;
+  column-gap: 16px;
+  align-items: baseline;
+  padding: 8px 16px 8px 0;
+  counter-increment: url;
+}
+url::before {
+  content: counter(url) ".";
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+url:nth-of-type(odd) { background-color: var(--vp-c-bg-soft); }
+url:hover { background-color: var(--vp-c-green-soft); }
+loc {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  overflow-wrap: anywhere;
+  transition: color .25s, opacity .25s;
+}
+loc:hover { color: var(--vp-c-brand-2); }
+:root[class] loc { cursor: pointer; }
+lastmod {
+  font-size: .875em;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  urlset {
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-left: max(12px, env(safe-area-inset-left));
+  }
+  urlset::before { margin: .5em 64px .5em 0; font-size: 1.5em; }
+  url {
+    grid-template-columns: 5ch minmax(0, 1fr);
+    column-gap: 8px;
+    padding-right: 12px;
+  }
+  loc { text-underline-offset: 4px; }
+  lastmod { grid-column: 2; margin-top: 2px; font-size: .8125em; white-space: normal; }
+}
+@media (max-width: 480px) {
+  urlset { font-size: 15px; }
+  url { padding: 6px 8px 6px 0; }
+}
+
+/* sitemap.js helpers */
+script, meta { display: none; }
+button[data-appearance-switch] {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 11px;
+  background-color: var(--vp-c-default-soft);
+  cursor: pointer;
+  transition: border-color .25s;
+}
+button[data-appearance-switch]:hover { border-color: var(--vp-c-brand-1); }
+button[data-appearance-switch]::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--vp-c-neutral-inverse);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 1px 2px rgba(0, 0, 0, .06);
+  transition: transform .25s;
+}
+:root[class~="dark"] button[data-appearance-switch]::before { transform: translateX(18px); }
+@media (max-width: 768px) {
+  button[data-appearance-switch] {
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+  }
+}

@@ -1,5 +1,5 @@
 diff --git a/node_modules/vitepress/dist/node/chunk-D3CUZ4fa.js b/node_modules/vitepress/dist/node/chunk-D3CUZ4fa.js
-index fcc35e8..29df7d4 100644
+index fcc35e8..09c3135 100644
 --- a/node_modules/vitepress/dist/node/chunk-D3CUZ4fa.js
 +++ b/node_modules/vitepress/dist/node/chunk-D3CUZ4fa.js
 @@ -35149,16 +35149,17 @@ function createContainer(klass, defaultTitle, md) {
@@ -38,7 +38,17 @@ index fcc35e8..29df7d4 100644
    };
    if (options.gfmAlerts !== false) {
      md.use(gitHubAlertsPlugin);
-@@ -40453,11 +40458,14 @@ async function localSearchPlugin(siteConfig) {
+@@ -40431,6 +40436,9 @@ async function localSearchPlugin(siteConfig) {
+         if (id.startsWith(LOCAL_SEARCH_INDEX_ID)) {
+           return `/${id}`;
+         }
++        if (id.startsWith(LOCAL_SEARCH_INDEX_REQUEST_PATH)) {
++          return id;
++        }
+       },
+       load(id) {
+         if (id.startsWith(LOCAL_SEARCH_INDEX_REQUEST_PATH)) {
+@@ -40453,11 +40461,14 @@ async function localSearchPlugin(siteConfig) {
      const env = { path: file, relativePath, cleanUrls };
      const md_raw = await fs.promises.readFile(file, "utf-8");
      const md_src = processIncludes(srcDir, md_raw, file, []);
@@ -56,7 +66,17 @@ index fcc35e8..29df7d4 100644
    }
    const indexByLocales = /* @__PURE__ */ new Map();
    function getIndexByLocale(locale) {
-@@ -40617,6 +40625,21 @@ function getSearchableText(content) {
+@@ -40551,6 +40562,9 @@ async function localSearchPlugin(siteConfig) {
+       if (id.startsWith(LOCAL_SEARCH_INDEX_ID)) {
+         return `/${id}`;
+       }
++      if (id.startsWith(LOCAL_SEARCH_INDEX_REQUEST_PATH)) {
++        return id;
++      }
+     },
+     async load(id) {
+       if (id === LOCAL_SEARCH_INDEX_REQUEST_PATH) {
+@@ -40617,6 +40631,21 @@ function getSearchableText(content) {
  function clearHtmlTags(str) {
    return str.replace(/<[^>]*>/g, "");
  }
@@ -78,3 +98,97 @@ index fcc35e8..29df7d4 100644
  
  var utils$2 = {};
  
+@@ -46441,15 +46470,28 @@ function requireSitemapStream () {
+ 		const sitemap_item_stream_1 = requireSitemapItemStream();
+ 		const errors_1 = requireErrors();
+ 		const xmlDec = '<?xml version="1.0" encoding="UTF-8"?>';
+-		const stylesheetInclude = (url) => {
+-		    return `<?xml-stylesheet type="text/xsl" href="${url}"?>`;
++		const stylesheetInclude = (url, type = 'xsl') => {
++			return `<?xml-stylesheet type="text/${type}" href="${url}"?>`;
+ 		};
+ 		exports.stylesheetInclude = stylesheetInclude;
++		const escapeAttr = (value) => String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
++		const scriptInclude = (script, location) => {
++			if (!script?.url || (script.location === 'bottom' ? 'bottom' : 'top') !== location) {
++				return '';
++			}
++			const { url, xmlns, location: _, ...attrs } = script;
++			let tag = `<script xmlns="${escapeAttr((xmlns || 'http://www.w3.org/1999/xhtml').trim())}" src="${escapeAttr(url)}"`;
++			for (const [name, value] of Object.entries(attrs)) {
++				if (value == null || value === false) continue;
++				tag += ` ${name}="${escapeAttr(value === true ? name : value)}"`;
++			}
++			return tag + '/>';
++		};
+ 		const urlsetTagStart = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
+-		const getURLSetNs = ({ news, video, image, xhtml, custom }, xslURL) => {
++		const getURLSetNs = ({ news, video, image, xhtml, custom }, xslURL, xslType, script) => {
+ 		    let ns = xmlDec;
+ 		    if (xslURL) {
+-		        ns += (0, exports.stylesheetInclude)(xslURL);
++				ns += (0, exports.stylesheetInclude)(xslURL, xslType);
+ 		    }
+ 		    ns += urlsetTagStart;
+ 		    if (news) {
+@@ -46467,7 +46509,7 @@ function requireSitemapStream () {
+ 		    if (custom) {
+ 		        ns += ' ' + custom.join(' ');
+ 		    }
+-		    return ns + '>';
++			return ns + '>' + scriptInclude(script, 'top');
+ 		};
+ 		exports.closetag = '</urlset>';
+ 		const defaultXMLNS = {
+@@ -46499,11 +46541,13 @@ function requireSitemapStream () {
+ 		        this.lastmodDateOnly = opts.lastmodDateOnly || false;
+ 		        this.xmlNS = opts.xmlns || defaultXMLNS;
+ 		        this.xslUrl = opts.xslUrl;
++				this.xslType = opts.xslType;
++				this.script = opts.script;
+ 		    }
+ 		    _transform(item, encoding, callback) {
+ 		        if (!this.hasHeadOutput) {
+ 		            this.hasHeadOutput = true;
+-		            this.push(getURLSetNs(this.xmlNS, this.xslUrl));
++					this.push(getURLSetNs(this.xmlNS, this.xslUrl, this.xslType, this.script));
+ 		        }
+ 		        if (!this.smiStream.write((0, utils_1.validateSMIOptions)((0, utils_1.normalizeURL)(item, this.hostname, this.lastmodDateOnly), this.level, this.errorHandler))) {
+ 		            this.smiStream.once('drain', callback);
+@@ -46517,7 +46561,7 @@ function requireSitemapStream () {
+ 		            cb(new errors_1.EmptySitemap());
+ 		        }
+ 		        else {
+-		            this.push(exports.closetag);
++					this.push(scriptInclude(this.script, 'bottom') + exports.closetag);
+ 		            cb();
+ 		        }
+ 		    }
+diff --git a/node_modules/vitepress/dist/node/index.d.ts b/node_modules/vitepress/dist/node/index.d.ts
+index 03aef89..e0697eb 100644
+--- a/node_modules/vitepress/dist/node/index.d.ts
++++ b/node_modules/vitepress/dist/node/index.d.ts
+@@ -2309,6 +2309,23 @@ interface UserConfig<ThemeConfig = any> extends LocaleSpecificConfig<ThemeConfig
+      */
+     sitemap?: SitemapStreamOptions & {
+         hostname: string;
++        /**
++         * `type` of the `<?xml-stylesheet?>` instruction which references `xslUrl`
++         * @default 'xsl'
++         */
++        xslType?: 'xsl' | 'css';
++        /**
++         * Inserts `<script xmlns="{xmlns}" src="{url}" .../>` right after `<urlset>` (`top`)
++         * or right before `</urlset>` (`bottom`), other keys are rendered as attributes
++         */
++        script?: {
++            url: string;
++            /** @default 'http://www.w3.org/1999/xhtml' */
++            xmlns?: string;
++            /** @default 'top' */
++            location?: 'top' | 'bottom';
++            [attribute: string]: string | number | boolean | null | undefined;
++        };
+         transformItems?: (items: SitemapItem[]) => Awaitable<SitemapItem[]>;
+     };
+     /**
