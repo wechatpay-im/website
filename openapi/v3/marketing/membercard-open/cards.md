@@ -578,12 +578,12 @@ print_r(json_decode((string) $response->getBody(), true));
 | name {data-indent=3} | string | 字段名称
 | values {data-indent=3} | string[] | 字段值
 | can_modify_after_activate {data-indent=2} | boolean | 是否允许修改
-| additional_statement {data-indent=2} | object {data-tooltip="对应PHP的array"} | 商户补充声明
-| title {data-indent=3} | string | 标题
-| url {data-indent=3} | string | 跳转URL
-| appid {data-indent=3} | string | 跳转小程序AppID
-| path {data-indent=3} | string | 跳转小程序path
 | need_dynamic_code {data-indent=1} | boolean | 是否启用动态码
+| additional_statement {data-indent=1} | object {data-tooltip="对应PHP的array"} | 商户补充声明
+| title {data-indent=2} | string | 标题
+| url {data-indent=2} | string | 跳转URL
+| appid {data-indent=2} | string | 跳转小程序AppID
+| path {data-indent=2} | string | 跳转小程序path
 
 {.im-table #response}
 
