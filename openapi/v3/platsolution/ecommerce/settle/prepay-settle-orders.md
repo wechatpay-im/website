@@ -217,10 +217,16 @@ print_r(json_decode((string) $response->getBody(), true));
 | settle_batch_no {data-required} | string | 微信支付结算批次单号
 | individual_auth_id {data-required} | string | 商品单个人收款方受理授权ID
 | description {data-required} | string | 收款方描述
-| state {data-required} | string | 批次状态
-| trade_scenario {data-required} | string | 交易场景
+| state {data-required} | string | 批次状态<br/>`ACCEPTED` \| `RECEIVED` \| `SUCCESS` \| `DEDUCT_FEE_FAIL` \| `ABNORMAL` \| `ABNORMAL_SETTLE_SUCCESS` 枚举值之一
+| trade_scenario {data-required} | string | 交易场景<br/>`RECOMMERCE` \| `INDIVIDUALTRADE` 枚举值之一
 | create_time {data-required} | string | 批次创建时间
 | finish_time | string | 批次完成时间
+| abnormal_type | string | 异常原因类型<br/>`AUTH_RELATIONSHIP_INVALID` \| `USER_PAY_QUOTA_LIMIT` 枚举值之一
+| abnormal_settle_result | object {data-tooltip="对应PHP的array"} | 异常结算处理结果
+| abnormal_settle_type {data-required data-indent=1} | string | 处理方式<br/>`TRANSFER_TO_ORIGINAL_RECEIVE_USER` 枚举值
+| apply_success_time {data-required data-indent=1} | string | 申请成功时间
+| abnormal_fund_receipt_id {data-required data-indent=1} | string | 微信支付异常资金付款单号
+| out_abnormal_settle_batch_no {data-required data-indent=1} | string | 商户异常结算批次单处理单号
 
 {.im-table #response}
 

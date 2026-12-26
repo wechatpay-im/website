@@ -14,7 +14,7 @@ description: 服务商可以通过该接口查询转账批次单以及指定状�
 | need_query_detail {data-required data-indent=1} | boolean | 是否查询转账明细单
 | offset {data-indent=1} | integer | 请求资源起始位置
 | limit {data-indent=1} | integer | 最大资源条数
-| detail_status {data-indent=1} | string | 明细状态<br/>`ALL` \| `SUCCESS` \| `FAIL` \| `REFUND` \| `WAIT_PAY` 枚举值之一
+| detail_status {data-indent=1} | string | 明细状态<br/>`ALL` \| `SUCCESS` \| `FAIL` \| `WAIT_PAY` 枚举值之一
 
 {.im-table #request}
 

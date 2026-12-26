@@ -18,7 +18,7 @@ description: 服务商可以通过本接口向用户发放指定商品券批次�
 | send_request_no {data-required data-indent=1} | string | 发券请求单号
 | attach {data-indent=1} | string | 自定义附加信息
 | coupon_tag_info {data-indent=1} | object {data-tooltip="对应PHP的array"} | 用户商品券标签信息
-| coupon_tag_list {data-indent=2} | string[] | 用户商品券标签列表<br/>`MEMBER` \| `MEMBER_ACTIVITY` 枚举值之一
+| coupon_tag_list {data-indent=2} | string[] | 用户商品券标签列表<br/>`MEMBER_ACTIVITY` 枚举值
 
 {.im-table #request}
 
@@ -35,7 +35,7 @@ $instance->v3->marketing->partner->productCoupon->users->_openid_->couponBundles
     'send_request_no'   => '34657_20250101_123456',
     'attach'            => 'example_attach',
     'coupon_tag_info'   => [
-      'coupon_tag_list' => ['MEMBER'],
+      'coupon_tag_list' => ['MEMBER_ACTIVITY'],
     ],
   ],
 ])
@@ -56,7 +56,7 @@ $instance->chain('v3/marketing/partner/product-coupon/users/{openid}/coupon-bund
     'send_request_no'   => '34657_20250101_123456',
     'attach'            => 'example_attach',
     'coupon_tag_info'   => [
-      'coupon_tag_list' => ['MEMBER'],
+      'coupon_tag_list' => ['MEMBER_ACTIVITY'],
     ],
   ],
 ])
@@ -77,7 +77,7 @@ $instance['v3/marketing/partner/product-coupon/users/{openid}/coupon-bundles']->
     'send_request_no'   => '34657_20250101_123456',
     'attach'            => 'example_attach',
     'coupon_tag_info'   => [
-      'coupon_tag_list' => ['MEMBER'],
+      'coupon_tag_list' => ['MEMBER_ACTIVITY'],
     ],
   ],
 ])
@@ -98,7 +98,7 @@ $response = $instance->v3->marketing->partner->productCoupon->users->_openid_->c
     'send_request_no'   => '34657_20250101_123456',
     'attach'            => 'example_attach',
     'coupon_tag_info'   => [
-      'coupon_tag_list' => ['MEMBER'],
+      'coupon_tag_list' => ['MEMBER_ACTIVITY'],
     ],
   ],
 ]);
@@ -116,7 +116,7 @@ $response = $instance->chain('v3/marketing/partner/product-coupon/users/{openid}
     'send_request_no'   => '34657_20250101_123456',
     'attach'            => 'example_attach',
     'coupon_tag_info'   => [
-      'coupon_tag_list' => ['MEMBER'],
+      'coupon_tag_list' => ['MEMBER_ACTIVITY'],
     ],
   ],
 ]);
@@ -134,7 +134,7 @@ $response = $instance['v3/marketing/partner/product-coupon/users/{openid}/coupon
     'send_request_no'   => '34657_20250101_123456',
     'attach'            => 'example_attach',
     'coupon_tag_info'   => [
-      'coupon_tag_list' => ['MEMBER'],
+      'coupon_tag_list' => ['MEMBER_ACTIVITY'],
     ],
   ],
 ]);

@@ -139,6 +139,7 @@ print_r(json_decode((string) $response->getBody(), true));
 | field {data-indent=2} | string | 驳回字段
 | reason {data-indent=2} | string | 驳回原因
 | attach | string | 附加信息
+| merchant_introduction | string | 主营业务
 
 {.im-table #response}
 

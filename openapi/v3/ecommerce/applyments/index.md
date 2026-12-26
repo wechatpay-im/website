@@ -14,7 +14,7 @@ description: 电商平台通过提交二级商户资料，完成二级商户入�
 | organization_type {data-required data-indent=1} | string | 主体类型<br/>`2401` \| `2500` \| `4` \| `2` \| `3` \| `2502` \| `1708` 枚举值之一
 | finance_institution {data-indent=1} | boolean | 是否金融机构
 | business_license_info {data-indent=1} | object {data-tooltip="对应PHP的array"} | 营业执照/登记证书信息
-| cert_type {data-indent=2} | string | 登记证书类型<br/>`CERTIFICATE_TYPE_2388` \| `CERTIFICATE_TYPE_2389` \| `CERTIFICATE_TYPE_2390` \| `CERTIFICATE_TYPE_2391` \| `CERTIFICATE_TYPE_2392` \| `CERTIFICATE_TYPE_2393` \| `CERTIFICATE_TYPE_2394` \| `CERTIFICATE_TYPE_2395` \| `CERTIFICATE_TYPE_2396` \| `CERTIFICATE_TYPE_2399` \| `CERTIFICATE_TYPE_2400` \| `CERTIFICATE_TYPE_2520` \| `CERTIFICATE_TYPE_2521` \| `CERTIFICATE_TYPE_2522` 枚举值之一
+| cert_type {data-indent=2} | string | 登记证书类型<br/>`CERTIFICATE_TYPE_2388` \| `CERTIFICATE_TYPE_2389` \| `CERTIFICATE_TYPE_2394` \| `CERTIFICATE_TYPE_2395` \| `CERTIFICATE_TYPE_2396` \| `CERTIFICATE_TYPE_2399` \| `CERTIFICATE_TYPE_2400` \| `CERTIFICATE_TYPE_2520` \| `CERTIFICATE_TYPE_2521` \| `CERTIFICATE_TYPE_2522` 枚举值之一
 | business_license_copy {data-indent=2} | string | 证件扫描件
 | business_license_number {data-indent=2} | string | 证件注册号
 | merchant_name {data-indent=2} | string | 商户名称

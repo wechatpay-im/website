@@ -57,7 +57,7 @@ description: 普通服务商（银行、支付机构、电商平台不可用）�
 | period_end {data-indent=3} | string | 有效期限结束日期
 | certificate_info {data-required data-indent=2} | object {data-tooltip="对应PHP的array"} | 登记证书
 | cert_copy {data-required data-indent=3} | string | 登记证书照片
-| cert_type {data-required data-indent=3} | string | 登记证书类型<br/>`CERTIFICATE_TYPE_2388` \| `CERTIFICATE_TYPE_2389` \| `CERTIFICATE_TYPE_2390` \| `CERTIFICATE_TYPE_2391` \| `CERTIFICATE_TYPE_2392` \| `CERTIFICATE_TYPE_2393` \| `CERTIFICATE_TYPE_2394` \| `CERTIFICATE_TYPE_2395` \| `CERTIFICATE_TYPE_2396` \| `CERTIFICATE_TYPE_2399` \| `CERTIFICATE_TYPE_2400` \| `CERTIFICATE_TYPE_2520` \| `CERTIFICATE_TYPE_2521` \| `CERTIFICATE_TYPE_2522` 枚举值之一
+| cert_type {data-required data-indent=3} | string | 登记证书类型<br/>`CERTIFICATE_TYPE_2388` \| `CERTIFICATE_TYPE_2389` \| `CERTIFICATE_TYPE_2394` \| `CERTIFICATE_TYPE_2395` \| `CERTIFICATE_TYPE_2396` \| `CERTIFICATE_TYPE_2399` \| `CERTIFICATE_TYPE_2400` \| `CERTIFICATE_TYPE_2520` \| `CERTIFICATE_TYPE_2521` \| `CERTIFICATE_TYPE_2522` 枚举值之一
 | cert_number {data-required data-indent=3} | string | 证书号
 | merchant_name {data-required data-indent=3} | string | 商户名称
 | company_address {data-required data-indent=3} | string | 注册地址
@@ -182,13 +182,13 @@ $instance->v3->applyment4sub->applyment->_empty_->postAsync([
       'micro_biz_info'           => [
         'micro_biz_type'    => 'MICRO_TYPE_STORE',
         'micro_store_info'  => [
-          'micro_name'         => '',
-          'micro_address_code' => '',
-          'micro_address'      => '',
-          'store_entrance_pic' => '',
-          'micro_indoor_copy'  => '',
-          'store_longitude'    => '',
-          'store_latitude'     => '',
+          'micro_name'         => '大郎烧饼',
+          'micro_address_code' => '440305',
+          'micro_address'      => '南山区xx大厦x层xxxx室',
+          'store_entrance_pic' => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
+          'micro_indoor_copy'  => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
+          'store_longitude'    => '113.941355',
+          'store_latitude'     => '22.546245',
         ],
         'micro_mobile_info' => [
           'micro_mobile_name'    => '',
@@ -197,10 +197,10 @@ $instance->v3->applyment4sub->applyment->_empty_->postAsync([
           'micro_mobile_pics'    => ['MediaId'],
         ],
         'micro_online_info' => [
-          'micro_online_store' => '',
-          'micro_ec_name'      => '',
-          'micro_qrcode'       => '',
-          'micro_link'         => '',
+          'micro_online_store' => '李三服装店',
+          'micro_ec_name'      => 'XX购物平台',
+          'micro_qrcode'       => 'https://www.qq.com',
+          'micro_link'         => 'https://www.qq.com',
         ],
       ],
       'business_license_info'    => [
@@ -361,13 +361,13 @@ $instance->chain('v3/applyment4sub/applyment/{empty}')->postAsync([
       'micro_biz_info'           => [
         'micro_biz_type'    => 'MICRO_TYPE_STORE',
         'micro_store_info'  => [
-          'micro_name'         => '',
-          'micro_address_code' => '',
-          'micro_address'      => '',
-          'store_entrance_pic' => '',
-          'micro_indoor_copy'  => '',
-          'store_longitude'    => '',
-          'store_latitude'     => '',
+          'micro_name'         => '大郎烧饼',
+          'micro_address_code' => '440305',
+          'micro_address'      => '南山区xx大厦x层xxxx室',
+          'store_entrance_pic' => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
+          'micro_indoor_copy'  => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
+          'store_longitude'    => '113.941355',
+          'store_latitude'     => '22.546245',
         ],
         'micro_mobile_info' => [
           'micro_mobile_name'    => '',
@@ -376,10 +376,10 @@ $instance->chain('v3/applyment4sub/applyment/{empty}')->postAsync([
           'micro_mobile_pics'    => ['MediaId'],
         ],
         'micro_online_info' => [
-          'micro_online_store' => '',
-          'micro_ec_name'      => '',
-          'micro_qrcode'       => '',
-          'micro_link'         => '',
+          'micro_online_store' => '李三服装店',
+          'micro_ec_name'      => 'XX购物平台',
+          'micro_qrcode'       => 'https://www.qq.com',
+          'micro_link'         => 'https://www.qq.com',
         ],
       ],
       'business_license_info'    => [
@@ -540,13 +540,13 @@ $instance['v3/applyment4sub/applyment/{empty}']->postAsync([
       'micro_biz_info'           => [
         'micro_biz_type'    => 'MICRO_TYPE_STORE',
         'micro_store_info'  => [
-          'micro_name'         => '',
-          'micro_address_code' => '',
-          'micro_address'      => '',
-          'store_entrance_pic' => '',
-          'micro_indoor_copy'  => '',
-          'store_longitude'    => '',
-          'store_latitude'     => '',
+          'micro_name'         => '大郎烧饼',
+          'micro_address_code' => '440305',
+          'micro_address'      => '南山区xx大厦x层xxxx室',
+          'store_entrance_pic' => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
+          'micro_indoor_copy'  => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
+          'store_longitude'    => '113.941355',
+          'store_latitude'     => '22.546245',
         ],
         'micro_mobile_info' => [
           'micro_mobile_name'    => '',
@@ -555,10 +555,10 @@ $instance['v3/applyment4sub/applyment/{empty}']->postAsync([
           'micro_mobile_pics'    => ['MediaId'],
         ],
         'micro_online_info' => [
-          'micro_online_store' => '',
-          'micro_ec_name'      => '',
-          'micro_qrcode'       => '',
-          'micro_link'         => '',
+          'micro_online_store' => '李三服装店',
+          'micro_ec_name'      => 'XX购物平台',
+          'micro_qrcode'       => 'https://www.qq.com',
+          'micro_link'         => 'https://www.qq.com',
         ],
       ],
       'business_license_info'    => [
@@ -719,13 +719,13 @@ $response = $instance->v3->applyment4sub->applyment->_empty_->post([
       'micro_biz_info'           => [
         'micro_biz_type'    => 'MICRO_TYPE_STORE',
         'micro_store_info'  => [
-          'micro_name'         => '',
-          'micro_address_code' => '',
-          'micro_address'      => '',
-          'store_entrance_pic' => '',
-          'micro_indoor_copy'  => '',
-          'store_longitude'    => '',
-          'store_latitude'     => '',
+          'micro_name'         => '大郎烧饼',
+          'micro_address_code' => '440305',
+          'micro_address'      => '南山区xx大厦x层xxxx室',
+          'store_entrance_pic' => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
+          'micro_indoor_copy'  => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
+          'store_longitude'    => '113.941355',
+          'store_latitude'     => '22.546245',
         ],
         'micro_mobile_info' => [
           'micro_mobile_name'    => '',
@@ -734,10 +734,10 @@ $response = $instance->v3->applyment4sub->applyment->_empty_->post([
           'micro_mobile_pics'    => ['MediaId'],
         ],
         'micro_online_info' => [
-          'micro_online_store' => '',
-          'micro_ec_name'      => '',
-          'micro_qrcode'       => '',
-          'micro_link'         => '',
+          'micro_online_store' => '李三服装店',
+          'micro_ec_name'      => 'XX购物平台',
+          'micro_qrcode'       => 'https://www.qq.com',
+          'micro_link'         => 'https://www.qq.com',
         ],
       ],
       'business_license_info'    => [
@@ -895,13 +895,13 @@ $response = $instance->chain('v3/applyment4sub/applyment/{empty}')->post([
       'micro_biz_info'           => [
         'micro_biz_type'    => 'MICRO_TYPE_STORE',
         'micro_store_info'  => [
-          'micro_name'         => '',
-          'micro_address_code' => '',
-          'micro_address'      => '',
-          'store_entrance_pic' => '',
-          'micro_indoor_copy'  => '',
-          'store_longitude'    => '',
-          'store_latitude'     => '',
+          'micro_name'         => '大郎烧饼',
+          'micro_address_code' => '440305',
+          'micro_address'      => '南山区xx大厦x层xxxx室',
+          'store_entrance_pic' => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
+          'micro_indoor_copy'  => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
+          'store_longitude'    => '113.941355',
+          'store_latitude'     => '22.546245',
         ],
         'micro_mobile_info' => [
           'micro_mobile_name'    => '',
@@ -910,10 +910,10 @@ $response = $instance->chain('v3/applyment4sub/applyment/{empty}')->post([
           'micro_mobile_pics'    => ['MediaId'],
         ],
         'micro_online_info' => [
-          'micro_online_store' => '',
-          'micro_ec_name'      => '',
-          'micro_qrcode'       => '',
-          'micro_link'         => '',
+          'micro_online_store' => '李三服装店',
+          'micro_ec_name'      => 'XX购物平台',
+          'micro_qrcode'       => 'https://www.qq.com',
+          'micro_link'         => 'https://www.qq.com',
         ],
       ],
       'business_license_info'    => [
@@ -1071,13 +1071,13 @@ $response = $instance['v3/applyment4sub/applyment/{empty}']->post([
       'micro_biz_info'           => [
         'micro_biz_type'    => 'MICRO_TYPE_STORE',
         'micro_store_info'  => [
-          'micro_name'         => '',
-          'micro_address_code' => '',
-          'micro_address'      => '',
-          'store_entrance_pic' => '',
-          'micro_indoor_copy'  => '',
-          'store_longitude'    => '',
-          'store_latitude'     => '',
+          'micro_name'         => '大郎烧饼',
+          'micro_address_code' => '440305',
+          'micro_address'      => '南山区xx大厦x层xxxx室',
+          'store_entrance_pic' => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
+          'micro_indoor_copy'  => '0P3ng6KTIW4-Q_l2FjKLZuhHjBWoMAjmVtCz7ScmhEIThCaV-4BBgVwtNkCHO_XXqK5dE5YdOmFJBZR9FwczhJehHhAZN6BKXQPcs-VvdSo',
+          'store_longitude'    => '113.941355',
+          'store_latitude'     => '22.546245',
         ],
         'micro_mobile_info' => [
           'micro_mobile_name'    => '',
@@ -1086,10 +1086,10 @@ $response = $instance['v3/applyment4sub/applyment/{empty}']->post([
           'micro_mobile_pics'    => ['MediaId'],
         ],
         'micro_online_info' => [
-          'micro_online_store' => '',
-          'micro_ec_name'      => '',
-          'micro_qrcode'       => '',
-          'micro_link'         => '',
+          'micro_online_store' => '李三服装店',
+          'micro_ec_name'      => 'XX购物平台',
+          'micro_qrcode'       => 'https://www.qq.com',
+          'micro_link'         => 'https://www.qq.com',
         ],
       ],
       'business_license_info'    => [
