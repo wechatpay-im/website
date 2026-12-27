@@ -30,15 +30,6 @@ export default defineConfig({
     hostname: baseUri,
     xslUrl: '/sitemap.css',
     xslType: 'css',
-    script: {
-      url: '/sitemap.js',
-      xmlns: 'http://www.w3.org/1999/xhtml',
-      location: 'top',
-      'data-lang': 'zh-CN',
-      'data-last-updated': JSON.stringify(lastUpdated),
-      'data-light-mode-switch-title': lightModeSwitchTitle,
-      'data-dark-mode-switch-title': darkModeSwitchTitle,
-    },
     transformItems: items => Promise.resolve(items.filter(item => Boolean(item?.lastmod))),
   },
   head: [
