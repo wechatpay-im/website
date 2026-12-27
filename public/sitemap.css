@@ -94,6 +94,9 @@ lastmod {
   color: var(--vp-c-text-2);
   white-space: nowrap;
 }
+lastmod[data-label]::before {
+  content: attr(data-label);
+}
 
 @media (max-width: 768px) {
   urlset {

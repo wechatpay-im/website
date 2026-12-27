@@ -101,7 +101,8 @@
       const date = new Date(raw)
       if (Number.isNaN(date.getTime())) return
       el.setAttribute('datetime', raw)
-      el.textContent = `${label}: ${formatter.format(date)}`
+      el.setAttribute('data-label', `${label}: ${formatter.format(date)}`)
+      el.textContent = ''
     })
 
     switcher = document.createElementNS(XHTML_NS, 'button')
