@@ -7,10 +7,10 @@
     "serve": "vitepress serve"
   },
   "overrides": {
-    "shiki": "4.8.2",
-    "@shikijs/core": "4.8.2",
-    "@shikijs/types": "4.8.2",
-    "@shikijs/transformers": "4.8.2",
+    "shiki": "4.8.3",
+    "@shikijs/core": "4.8.3",
+    "@shikijs/types": "4.8.3",
+    "@shikijs/transformers": "4.8.3",
     "vite": "6.4.6",
     "esbuild": "0.25.12"
   },
