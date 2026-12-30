@@ -110,7 +110,7 @@ $instance->v3->marketing->favor->callbacks->postAsync([
     'mchid'      => '9856888',
     'notify_url' => 'https://pay.weixin.qq.com',
     'switch'     => true,
-    'appid'      => '',
+    'appid'      => 'wx1234567890abcdef',
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -125,7 +125,7 @@ $instance->chain('v3/marketing/favor/callbacks')->postAsync([
     'mchid'      => '9856888',
     'notify_url' => 'https://pay.weixin.qq.com',
     'switch'     => true,
-    'appid'      => '',
+    'appid'      => 'wx1234567890abcdef',
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -140,7 +140,7 @@ $instance['v3/marketing/favor/callbacks']->postAsync([
     'mchid'      => '9856888',
     'notify_url' => 'https://pay.weixin.qq.com',
     'switch'     => true,
-    'appid'      => '',
+    'appid'      => 'wx1234567890abcdef',
   ],
 ])
 ->then(static function(\Psr\Http\Message\ResponseInterface $response) {
@@ -155,7 +155,7 @@ $response = $instance->v3->marketing->favor->callbacks->post([
     'mchid'      => '9856888',
     'notify_url' => 'https://pay.weixin.qq.com',
     'switch'     => true,
-    'appid'      => '',
+    'appid'      => 'wx1234567890abcdef',
   ],
 ]);
 print_r(json_decode((string) $response->getBody(), true));
@@ -167,7 +167,7 @@ $response = $instance->chain('v3/marketing/favor/callbacks')->post([
     'mchid'      => '9856888',
     'notify_url' => 'https://pay.weixin.qq.com',
     'switch'     => true,
-    'appid'      => '',
+    'appid'      => 'wx1234567890abcdef',
   ],
 ]);
 print_r(json_decode((string) $response->getBody(), true));
@@ -179,7 +179,7 @@ $response = $instance['v3/marketing/favor/callbacks']->post([
     'mchid'      => '9856888',
     'notify_url' => 'https://pay.weixin.qq.com',
     'switch'     => true,
-    'appid'      => '',
+    'appid'      => 'wx1234567890abcdef',
   ],
 ]);
 print_r(json_decode((string) $response->getBody(), true));
