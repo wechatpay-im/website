@@ -25,7 +25,7 @@ export default defineConfig({
   lastUpdated: true,
   cleanUrls: true,
   metaChunk: true,
-  srcExclude: ['**/README.md'],
+  srcExclude: ['**/README.md', '**/LICENSE-DOCS.md', '**/THIRD_PARTY_NOTICES.md'],
   sitemap: {
     hostname: baseUri,
     xslUrl: '/sitemap.css',
@@ -60,6 +60,11 @@ export default defineConfig({
     codeCopyButtonTitle: '复制',
     lineNumbers: true,
   },
+  vite: {
+    build: {
+      chunkSizeWarningLimit: 2500,
+    },
+  },
   themeConfig: {
     returnToTopLabel: '回到顶部',
     sidebarMenuLabel: '菜单',
@@ -72,7 +77,8 @@ export default defineConfig({
       label: '页面导航',
     },
     footer: {
-      message: 'Published on the GitHub by TheNorthMemory',
+      message: '仓库 <a href="https://github.com/wechatpay-im/website">wechatpay-im/website</a> · 文档 <a href="https://github.com/wechatpay-im/website/blob/main/LICENSE-DOCS.md">CC BY 4.0</a> · 代码 <a href="https://github.com/wechatpay-im/website/blob/main/LICENSE-MIT">MIT</a> · <a href="https://github.com/wechatpay-im/website/blob/main/THIRD_PARTY_NOTICES.md">第三方许可</a>',
+      copyright: 'Copyright &copy; 2024–present <a href="https://github.com/TheNorthMemory">TheNorthMemory</a>',
     },
     docFooter: {
       prev: '上一页',

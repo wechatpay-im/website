@@ -1,0 +1,20 @@
+# wechatpay-im/website 许可范围说明
+
+项目名称：`wechatpay-im/website`
+GitHub 仓库：[`wechatpay-im/website`](https://github.com/wechatpay-im/website)
+
+本仓库包含原创文档、网站工程代码、第三方代码、微信支付官方资料和其他外部素材。不同内容适用不同许可，不能用一个许可覆盖所有内容。
+
+## 许可分层
+
+- 确认由本项目原创并有权授权的文档内容，采用 CC BY 4.0。详见 [`LICENSE-DOCS.md`](./LICENSE-DOCS.md)。
+- 确认由本项目拥有权利的网站代码、主题、样式和构建脚本，采用 MIT。详见 [`LICENSE-MIT`](./LICENSE-MIT)。
+- 第三方代码、文档、数据、依赖、图片、字体、Logo 和官方资料，按 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) 及其原始来源的许可处理。
+
+## 重要范围说明
+
+GitHub、GitHub Pages 或公开访问本身不会改变内容的版权归属。微信支付名称、商标、Logo、官方文档、官方接口说明、通知格式和官方素材不因出现在本仓库而获得本项目许可。
+
+如果文件、代码块或素材已经写明其他许可或来源声明，以该文件或素材的具体声明为准。使用者应在再分发前核对来源和许可条件。
+
+本文件是项目许可范围说明。适用内容的完整法律条款以对应许可的官方文本为准。
