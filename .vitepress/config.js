@@ -163,10 +163,6 @@ export default defineConfig({
         link: 'https://tools.aifuwu.net/',
       },
       {
-        icon: 'github',
-        link: 'https://github.com/wechatpay-im',
-      },
-      {
         icon: 'tencentqq',
         ariaLabel: 'QQ群12974227',
         link: 'https://qm.qq.com/q/Q175Gz0H0A',

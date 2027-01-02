@@ -2,7 +2,7 @@
 
 > SPDX-License-Identifier: CC-BY-4.0
 
-Copyright © 2024–2026 TheNorthMemory and contributors.
+Copyright © 2024–present TheNorthMemory and contributors.
 
 本文件适用于确认由 `wechatpay-im/website` 项目维护者或贡献者原创，并且项目有权授权的文档说明、教程、接口索引、字段整理、交叉引用和编辑性内容。
 
